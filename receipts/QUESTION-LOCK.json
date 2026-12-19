@@ -1,0 +1,9 @@
+{
+  "statement": "For public RNA-seq donors (ENA SRP602591, SRP526608, SRP439857, SRP614107; 184 donors, first 15 million reads of each run) heterozygous at SRL rs58255304 (chr16:4206755-4206759, GRCh38, reference allele = five C), the reference-allele share of tract-spanning reads is below 0.5 by at least 0.1, with at least 40 heterozygous donors.",
+  "definition_source": "GTEx Consortium (2020), The GTEx Consortium atlas of genetic regulatory effects across human tissues, Science, doi:10.1126/science.aaz1776 (heterozygote allele-balance method); claim origin: conjectures.claude.com/genome-gazing/281; data: ENA SRP602591, SRP526608, SRP439857, SRP614107",
+  "asked_question": "Does a common human SRL frameshift (two reference copies) reduce the long form of sarcalumenin in heart and skeletal muscle?",
+  "narrower_than_asked": true,
+  "proxy_reason": "Allele balance in heterozygotes is the conjecture own method for the same mechanism. Read cap (first 15M reads per run, about 28 percent of each file) is a power limit to keep the download inside the Netcup window; it narrows the sample of reads, not the donors.",
+  "novel_if": "A public heterozygote cohort with a reference-allele read share at least 0.1 below 0.5 would be new evidence in people; the conjecture itself reports the effect only from its own unpublished heterozygotes.",
+  "restates_published": "Not determined yet. The conjecture's 58-heterozygote result is its claim, not an independent public result."
+}

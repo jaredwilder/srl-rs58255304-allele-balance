@@ -1,0 +1,158 @@
+[
+ {
+  "path": ".gitattributes",
+  "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+ },
+ {
+  "path": "DATA-MANIFEST.json",
+  "sha256": "5586d947150c9110a7ead6e3f50dd58ef08d0dd61796cfdcbedc2a40bc29fd6e"
+ },
+ {
+  "path": "README.md",
+  "sha256": "22189d41fb0be7fe81c988eed08ae774f5074d05bac215af18d6e2ba24cb5a52"
+ },
+ {
+  "path": "code/analyze_allele_balance.py",
+  "sha256": "0756bc73bb172686fa877dafbe386b0f9be03b2926ebc97eaf03853da82e5b87"
+ },
+ {
+  "path": "code/het_count.py",
+  "sha256": "677c9d7feca509966167abb99567eac49186453500678d6f65ed5a7a14161528"
+ },
+ {
+  "path": "receipts/QUESTION-LOCK.json",
+  "sha256": "74cbe8a75336b37f18e2e1c9d7761e2cf7991712402424a3ce4f18b47b52eda4"
+ },
+ {
+  "path": "receipts/README.md",
+  "sha256": "374f316de8b626d5b763f32f932758b2f4c7b60e9ee85b07569f62f24efa2645"
+ },
+ {
+  "path": "receipts/all-runs.tsv",
+  "sha256": "e4597ca7acaeef18a9cef836dca50c94b8bb90dd8fe80914dbc82be8469a9176"
+ },
+ {
+  "path": "receipts/cohort-summary.tsv",
+  "sha256": "b9d4a6ecf18171b4ed67e5b5b561cc66ee6cf493af7f71686908f6ebe6096b16"
+ },
+ {
+  "path": "receipts/doubt-board.txt",
+  "sha256": "a10096164d75697eecaf093136f9eb32f6a4fc48900abfde86cde0055b68dc16"
+ },
+ {
+  "path": "receipts/ena/SRP439857.runs.tsv",
+  "sha256": "7152a1da8110db02e391eeca515d07d1e7454d7e65367091ed8c217de2615c0b"
+ },
+ {
+  "path": "receipts/ena/SRP526608.runs.tsv",
+  "sha256": "89b916404b320a78308c117a4671caa9e5796b04481e9c2cbc4305635e8e554b"
+ },
+ {
+  "path": "receipts/ena/SRP602591.runs.tsv",
+  "sha256": "2cb38217860dd167e7a1de73afb258969ed1a4fde2cc9fd06ee71967cda44b2b"
+ },
+ {
+  "path": "receipts/ena/SRP614107.runs.tsv",
+  "sha256": "f510c13d66a2c34aecbdeb02930b4887acf198b0ebf4cea32791eb169f197686"
+ },
+ {
+  "path": "receipts/ena/all-runs.tsv",
+  "sha256": "e4597ca7acaeef18a9cef836dca50c94b8bb90dd8fe80914dbc82be8469a9176"
+ },
+ {
+  "path": "receipts/ensembl-rs58255304-populations.json",
+  "sha256": "afe35e08fd8c843b079b174d5fcdf52e6218ffad367daef38f31331b187f714a"
+ },
+ {
+  "path": "receipts/evaluator-input-rules.txt",
+  "sha256": "244576526b8b25239984f83885c3d58446f432957b3d3786fd7445572da4a42f"
+ },
+ {
+  "path": "receipts/gnomad-frequencies.txt",
+  "sha256": "1f59bdfb10702cb704266e9eaddf02daf4c94f7f8d2e74ddfeec5c348aafe08b"
+ },
+ {
+  "path": "receipts/netcup/anchors2.txt",
+  "sha256": "3a53dfe222c4e034aac9e9c4114e65c806f537739875e26bd9fa8008a9bfe470"
+ },
+ {
+  "path": "receipts/netcup/count3.py",
+  "sha256": "7456d362dda37b2d553d094ba4ad0baebb499e1a7eddfeb97ba6f0c9619c2cf3"
+ },
+ {
+  "path": "receipts/netcup/one.sh",
+  "sha256": "b966644c47cf018e85495059fb44ccf4edeabc5eeec5462e2d0de0f08ef6b5b9"
+ },
+ {
+  "path": "receipts/netcup/redo.tsv",
+  "sha256": "d250bf19b2e2d20dce0a52773b9d30f4f39610b44d2ff59f1e6e0bce82c14bba"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654026.tsv",
+  "sha256": "0d05cbe501b0b4d39555d97a9f4ba43452c0aa3998f644757e368a863cc3d90f"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654029.tsv",
+  "sha256": "1715a3c7817f079424985116f717a7b8fae958d39e458105f750e26ac4f47a6b"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654031.tsv",
+  "sha256": "26a42cda594dac8a2d6186aea53fe3fccd75778274b6c16b168169184b6d4754"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654036.tsv",
+  "sha256": "749b7f98eebd3a7787c2bb8b733bb3de240a38ef23283916e1fdfc3f7e8ca9e2"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654039.tsv",
+  "sha256": "39d18d9340b5065f06fb69292263ae33c323808c0d523ae440ca299130996cbc"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654041.tsv",
+  "sha256": "861e14a8f159f6ec13df90e02cfd223d95b9316a426bfdbcc547743f23ddb816"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654047.tsv",
+  "sha256": "74a186c2008ae51b424804f5cc7ecff8068f1488dc6e1ab41af4d4f7ff6110d8"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654054.tsv",
+  "sha256": "2f22e62edf1e0839881db7c8b766d1251ce65b4242c1acf7687b6340ec70d306"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654058.tsv",
+  "sha256": "20ce9faecf03fa2a289667817427803a9a7b58488fec2d4f72f8850dff843798"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654061.tsv",
+  "sha256": "039f59f34fe909d78659d62cafdbeed6c55ffbd3b50c014347d472fecc350a5e"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654062.tsv",
+  "sha256": "471ec58716eb746571f6e4c8dbb45f4c7675c11018adf290b5a445c37cd8f1e9"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654064.tsv",
+  "sha256": "a584d9498f3b3225a09ef526edec1282ffdc3640246239f0057bf460ee37701c"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654069.tsv",
+  "sha256": "c5ad39ac97997a327a0ef206e5d9251a6653a58abae5b497be70a461e20bd944"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654070.tsv",
+  "sha256": "138be41665a4df7dee4bbcf5d5d5be4ef8b348bccfdd31bd00aa2a81786d0c44"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654072.tsv",
+  "sha256": "b3e8ace3c6113633d91d6aaf2501a7ccbd7a09af874b050e9a03eb475748974d"
+ },
+ {
+  "path": "receipts/netcup/runs.tsv",
+  "sha256": "79ae98e7d6bd682e04857e0940a3948bc7a7e68118a54d66404618ee730308f9"
+ },
+ {
+  "path": "receipts/oraclehope-server-state.txt",
+  "sha256": "be652a5dcd16dba9ea8021721cf51fdf069fc41d672998c975fa3b2e9fbba800"
+ }
+]

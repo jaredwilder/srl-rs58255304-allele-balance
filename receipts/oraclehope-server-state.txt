@@ -1,0 +1,5 @@
+OracleHope state, 2026-12-19, as returned by the server during this session
+question: ask_a7960482ebb3 (proposed; "Does a common human SRL frameshift shorten sarcalumenin and change heart conduction?")
+contract: installed, patient level, route molecular_assay, endpoint srl_long_form_exon_read_fraction, unit fraction, independent unit donor, contract sha256 e3ca9a88cc6b2920f5e8dbc7614c5c11a2a03bcd5b7c9eaac83a9601b88e267e
+hypothesis: hyp_b9b765f74e1f, state WAITING_FOR_A_COHORT, rung 1 of 5 ("Asked"); claim: donors with two reference copies at rs58255304 have a lower long-form SRL read share by at least 5 percentage points
+search record: 105 public searches counted (GEO 40, BioProject 35, ArrayExpress 30); the cited SRP studies were not surfaced by these searches

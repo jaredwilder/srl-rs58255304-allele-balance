@@ -1,0 +1,14 @@
+gnomADe:amr CCCCC 0.6262
+gnomADe:amr CCCC 0.3738
+gnomADe:nfe CCCC 0.4847
+gnomADe:nfe CCCCC 0.5153
+gnomADe:sas CCCC 0.3929
+gnomADe:sas CCCCC 0.6071
+gnomADe:ALL CCCC 0.4572
+gnomADe:ALL CCCCC 0.5428
+gnomADe:fin CCCC 0.4583
+gnomADe:fin CCCCC 0.5417
+gnomADe:afr CCCC 0.742
+gnomADe:afr CCCCC 0.258
+gnomADe:eas CCCC 0.2755
+gnomADe:eas CCCCC 0.7245

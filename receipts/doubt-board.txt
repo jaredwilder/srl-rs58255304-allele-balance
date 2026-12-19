@@ -1,0 +1,7 @@
+sarcalumenin-srl-281: 4 doubts, 3 answered by evidence, 0 unanswered
+ 1 SMASHED  kbk    Summary-level eQTL statistics (GTEx/eQTL Catalogue, public) can test the genotype-to-long-form link without any controlled-access file  <- 0
+ 2 TRUE     kbk    The cited SRP studies (SRP602591, SRP526608, SRP439857, SRP614107) are public and carry donor genotypes or allele-level reads  <- 0
+            plan changes: genotype cannot come from these RNA-seq-only studies; test moves to allele balance from their reads (doubt 3)
+ 3 RUNNING  kbk    Heterozygote allele balance from public RNA-seq reads (no external genotype) can test the claim, if a public heart or muscle cohort has at least 40 heterozygous donors  <- netcup-srl-batch-190-runs-15M-reads
+ 4 TRUE     kbk    My ~110 searches used narrow keywords, so the absence of a matching cohort may be a search failure  <- 190
+            plan changes: search public archives by study accession (ENA), not keyword in GEO/BioProject; earlier 'no cohort exists' was wrong
