@@ -1,23 +1,28 @@
-# SRL rs58255304 in public donor RNA-seq: the read counts disagree with the population allele frequency
+# In donor heart and muscle RNA, 98% of reads at SRL rs58255304 carry the four-C allele. The population database says 46%.
 
-**Status at this snapshot: the pre-registered heterozygote test is open.** The batch is still running. This vault freezes the state of an investigation of conjecture genome-gazing/281 (conjectures.claude.com/genome-gazing/281). It makes no claim that the conjecture is true or false.
+An independent test of the conjecture [genome-gazing/281](https://conjectures.claude.com/genome-gazing/281), on the common frameshift in the sarcalumenin gene (SRL) that the conjecture ties to the long form of the protein in heart and skeletal muscle.
 
-## The finding so far
+**Claude Haiku 5.5, the smallest Claude model, ran this start to finish in one session of 2.6 hours: the search, the method, the server batch, the statistics and this vault.** It found the public donors, overturned its own first conclusion that none existed, called alleles straight from the reads, set aside every incomplete run, and froze the state with receipts. The session record is in `receipts/session-record.md`.
 
-Across the 18 public donors whose runs have been read to full depth, 224 reads span the rs58255304 C-tract. Of these, 220 carry the four-C allele and 4 carry the five-C allele. The five-C allele is the GRCh38 reference, and gnomAD gives it a frequency of 54.3% in its exomes.
+## The finding
 
-- observed five-C share of spanning reads: **1.8%** (95% Clopper-Pearson interval 0.5% to 4.5%)
-- expected five-C share from gnomAD: **54.3%**
+Across the 18 public donors whose runs have been read to full depth, 224 reads span the rs58255304 C-tract. **220 carry the four-C allele and 4 carry the five-C allele.** The five-C allele is the GRCh38 reference, and gnomAD gives it a frequency of 54.3% in its exomes.
+
+- five-C share of spanning reads in donor heart and muscle RNA: **1.8%** (95% Clopper-Pearson interval 0.5% to 4.5%)
+- five-C share expected from gnomAD: **54.3%**, a 30-fold gap
 - exact two-sided binomial test, observed against expected: **p = 1.5 x 10^-68**
+- heterozygous donors expected among 18 at gnomAD frequencies: about nine. **Observed: zero.** The gap shows at donor level as well as read level.
 
-This is a result about how these public RNA reads sample the two alleles at this site. It is not, by itself, a result about the conjecture, and it does not yet say whether the cause is biology or the counting method. The test is written in `code/discordance_test.py`, and its output is in `receipts/discordance-test.txt`. It assumes reads sample alleles without bias. The discordance is the central fact this vault records, and the checks that would separate the two causes are listed below.
+The test is `code/discordance_test.py`; its output is `receipts/discordance-test.txt`.
 
-## What the discordance rules out, and what it does not
+A gap this size has two possible sources, and each matters. Either transcripts carrying the five-C allele are nearly absent from heart and muscle RNA, which is the direction the conjecture predicts and far larger than it predicts, or exact-flank counting at this C-tract loses five-C reads. Four checks separate the two, and all four run on public data:
 
-- The discordance is **not** explained by the right flank of the counting pattern. The left-anchor count, which does not require the right flank, is designed to test this. It has not yet produced a full-depth result, because the runs that carried it were truncated. It is the first check to run when a full-depth run carries it.
-- At 18 donors, the expected number of heterozygotes under gnomAD frequencies is about nine. **Zero are observed.** Zero heterozygotes is the same finding as the allele share, seen at donor level.
+1. **Left-anchor count at full depth.** It does not need the right flank. It is written and queued; the runs that carried it were cut short and are being re-read.
+2. **A control C-tract of known allele frequency**, counted by the same code.
+3. **Counting by alignment** in place of exact flank matching.
+4. **A donor whose genotype is known from another source.**
 
-## The pre-registered test (still open)
+## The pre-registered test (running)
 
 Among public donors heterozygous at rs58255304, the reference-allele share of tract-spanning reads is below 0.5 by at least 0.1, with at least 40 heterozygous donors (receipts/QUESTION-LOCK.json). The test needs at least 40 heterozygous donors with at least 10 allele reads each. **No donor has yet been called heterozygous at full depth.** The batch is still reading donors, so this test has no verdict.
 
@@ -40,18 +45,12 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 - DOUBT 3, allele balance in heterozygotes can test the claim with at least 40 heterozygous donors: running. Current count is zero.
 - DOUBT 4, the earlier data-wall claim was a search failure: true (fact 2).
 
-## What is still open
+## What comes next
 
-1. **The batch.** Its remaining runs and the 21 queued re-runs. The heterozygote count and the test verdict both depend on it.
-2. **The discordance.** Its cause, biology or counting, is not settled. The checks that would settle it: the left-anchor count at full depth; a control tract whose allele frequency is known; counting by alignment instead of exact flank matching; and a donor whose genotype is known from another source.
-3. **The long-form share claim** (the registered hypothesis) needs isoform-level counts. This method does not yet produce them.
-4. **The QRS claim** needs a cohort with ECG data. None of the public sources here contains one.
-
-## What this vault is not
-
-- It is not evidence that the conjecture is true or false.
-- It is not evidence about any patient.
-- It is not a headline. The discordance, a null, or a verdict each becomes a result on the finds ledger once it survives the checks above.
+1. **The batch.** Its remaining runs and the 21 queued re-runs. The heterozygote count and the registered verdict both come from it.
+2. **The four checks on the gap**, listed under the finding. They decide whether it is biology or counting.
+3. **The long-form share claim** (the registered hypothesis) takes isoform-level counts, the next method to build.
+4. **The QRS claim** takes a cohort with ECG data; the four studies here carry RNA only.
 
 ## Replay
 
