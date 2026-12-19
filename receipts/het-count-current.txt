@@ -1,1 +1,1 @@
-HET 0 donors_seen 19 runs 38
+HET 0 donors_seen 18 runs 36

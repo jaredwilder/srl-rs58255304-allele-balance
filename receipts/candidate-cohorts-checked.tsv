@@ -1,0 +1,8 @@
+project	what	runs	decision	reason
+PRJNA1014560	adult heart non-tumour RNA, myocarditis, from a dbGaP study	49 heart runs	NOT USED	ENA fastq_ftp is empty for these runs; study title names dbGaP; controlled-access, so not downloadable here
+PRJNA1009811	fetal heart RNA-seq (9 weeks gestation)	53	NOT USED	fetal tissue, outside the adult population the conjecture names
+PRJNA353755	cardiomyocyte nuclear RNA, adult failing and infantile	38	NOT USED	replicate runs from few donors; not donor-level, would inflate counts
+PRJNA1032478	dilated cardiomyopathy transcriptomics	9	NOT USED	too few donors for a 40-heterozygote test
+PRJNA1019337	living myocardial slices, heart failure	8	NOT USED	too few donors
+PRJNA596219	cardiac mesenchymal stromal cells	12	NOT USED	cultured cells, not heart tissue
+PRJNA681299	ploidy-dependent gene expression, cardiac myocyte nuclei	24 runs, 6 samples	NOT USED	six samples, not donor-level
