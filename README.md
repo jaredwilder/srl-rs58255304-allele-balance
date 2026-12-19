@@ -61,3 +61,7 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 - `code/het_count.py` gives the heterozygote count.
 - `code/analyze_allele_balance.py` applies the pre-registered allele-balance test once there are at least 40 heterozygous donors.
 - The batch ran on a Netcup server, which is not part of this vault. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py) and the anchors (receipts/netcup/anchors2.txt).
+
+## Session record
+
+`receipts/session-record.md` records the model (claude-haiku-5-5), the context and plan usage at the time of reading, and the measured work time from the session transcript (2.27 active hours of 2.64 wall clock, an upper bound on active time). Cumulative billed tokens are not reported by any tool in the session and are not estimated there.
