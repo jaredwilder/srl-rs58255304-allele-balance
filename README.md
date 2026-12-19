@@ -64,4 +64,4 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 
 ## Session record
 
-`receipts/session-record.md` records the model (claude-haiku-5-5), the context window at the time of reading, this session's share of the weekly plan (under 1%, the account's 2% meter includes other sessions), and the measured work time from the session transcript (2.27 active hours of 2.64 wall clock, an upper bound on active time). Cumulative billed tokens are not reported by any tool in the session and are not estimated there.
+`receipts/session-record.md` records the model (claude-haiku-5-5), the context window at the time of reading (627,899 of 1,000,000 tokens, 63%), this session's share of the weekly plan (under 1%, the account's 2% meter includes other sessions), and the measured work time from the session transcript (2.27 active hours of 2.64 wall clock, an upper bound on active time). Cumulative billed tokens are not reported by any tool in the session and are not estimated there.

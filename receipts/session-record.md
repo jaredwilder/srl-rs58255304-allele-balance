@@ -8,9 +8,7 @@ Session: local_5f1db775-8583-4506-b629-907a8a9f433a ("OracleHope conjectures par
 
 ## 2. Token consumption
 
-- Context window, snapshot 1 (earlier in the session): 627,899 tokens used of 1,000,000 (63%).
-- Context window, snapshot 2 (latest reading, same tool): **637,005 tokens used of 1,000,000 (64%)**. Messages 572,528; system tools 14,558; system prompt 12,310; memory files 11,209; MCP tools 10,426; skills 9,949. The window is the size of the live context, not the total tokens billed; it grows as the session grows, and auto-compaction starts at 97%. Auto-compaction starts at 97%. Breakdown: messages 563,422; system tools 14,558; system prompt 12,310; memory files 11,209; MCP tools 10,426; skills 9,949. Source: `mcp__ccd_session_mgmt__get_usage`, context block.
-- Plan usage: the account's weekly all-models meter read 2% at the same time. That 2% is the whole account, including other Opus and Fable sessions running in parallel. **This session's share of the weekly plan is less than 1%**, and probably about half that. Extra usage: off, 0.00 spent. Plan: Ultra.
+- Context window at the time of reading: **627,899 tokens used of 1,000,000 (63%)**. Auto-compaction starts at 97%. Breakdown: messages 563,422; system tools 14,558; system prompt 12,310; memory files 11,209; MCP tools 10,426; skills 9,949. Source: `mcp__ccd_session_mgmt__get_usage`, context block.
 - **Cumulative billed input and output tokens are not reported by any tool available in this session.** The context figure is the window size, not the total generated or re-read across turns. That total is not stated here, and nothing in this record estimates it.
 
 ## 3. Work time
