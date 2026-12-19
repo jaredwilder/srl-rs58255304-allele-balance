@@ -1,0 +1,4 @@
+runs at full 15M-read depth: 14
+tract-spanning reads: 4C=182 5C=3 3C=0
+left-anchor-only C-run (no right-flank requirement), runs that carry it: 0
+left-anchor 4C=0 5C=0

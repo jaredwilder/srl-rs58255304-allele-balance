@@ -36,6 +36,10 @@
   "sha256": "b9d4a6ecf18171b4ed67e5b5b561cc66ee6cf493af7f71686908f6ebe6096b16"
  },
  {
+  "path": "receipts/counts-current.txt",
+  "sha256": "6689e4f1c3657d79106d35bf58eeb24126ef4829c416970d120f3fef0d1a3019"
+ },
+ {
   "path": "receipts/doubt-board.txt",
   "sha256": "a10096164d75697eecaf093136f9eb32f6a4fc48900abfde86cde0055b68dc16"
  },
@@ -72,6 +76,10 @@
   "sha256": "1f59bdfb10702cb704266e9eaddf02daf4c94f7f8d2e74ddfeec5c348aafe08b"
  },
  {
+  "path": "receipts/het-count-current.txt",
+  "sha256": "cb68f2ed67ae3e9c25cf8961dbc3b969e77ed60c96ef7cd96fd9b99c83b0a916"
+ },
+ {
   "path": "receipts/netcup/anchors2.txt",
   "sha256": "3a53dfe222c4e034aac9e9c4114e65c806f537739875e26bd9fa8008a9bfe470"
  },
@@ -86,6 +94,18 @@
  {
   "path": "receipts/netcup/redo.tsv",
   "sha256": "d250bf19b2e2d20dce0a52773b9d30f4f39610b44d2ff59f1e6e0bce82c14bba"
+ },
+ {
+  "path": "receipts/netcup/res-truncated-LIST/truncated-runs.txt",
+  "sha256": "51c8491feb072139c8264e1a6e44e97e9332dd06d7f5ddf21cef30ad0fe9d8dd"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654021.tsv",
+  "sha256": "3608f0f6e8360e613edcda2dca9b5edb1dc1f172c4fa8f0557474ab8ae5f5856"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654024.tsv",
+  "sha256": "99a5277b4b841412b6065de6dc1ecebe6bf9ce9eff347e3451f32f507e2036b8"
  },
  {
   "path": "receipts/netcup/res/SRR34654026.tsv",
@@ -106,6 +126,10 @@
  {
   "path": "receipts/netcup/res/SRR34654039.tsv",
   "sha256": "39d18d9340b5065f06fb69292263ae33c323808c0d523ae440ca299130996cbc"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654040.tsv",
+  "sha256": "d0e0f11d3c7cb583a54698d3093673d6234dee8cb83fb45415e299a3d44f38a5"
  },
  {
   "path": "receipts/netcup/res/SRR34654041.tsv",
@@ -134,6 +158,10 @@
  {
   "path": "receipts/netcup/res/SRR34654064.tsv",
   "sha256": "a584d9498f3b3225a09ef526edec1282ffdc3640246239f0057bf460ee37701c"
+ },
+ {
+  "path": "receipts/netcup/res/SRR34654066.tsv",
+  "sha256": "7efdd72cb4666d0f782585ce094fd0a12827a0a6ef75bfdc540305b804526a1c"
  },
  {
   "path": "receipts/netcup/res/SRR34654069.tsv",
