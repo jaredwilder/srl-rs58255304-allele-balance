@@ -9,7 +9,7 @@
  },
  {
   "path": "README.md",
-  "sha256": "1f02eb74bbb43821e63b98cada835e324afbec29f714664b058a464ba93e253f"
+  "sha256": "9e2edcce7e8b163254f48a982438774b85e6c1113ae6a24285c2cf7d9654b9cf"
  },
  {
   "path": "code/analyze_allele_balance.py",
@@ -293,6 +293,6 @@
  },
  {
   "path": "receipts/session-record.md",
-  "sha256": "7381258d982d47ef26125619d2215d915229373d126d6448d449c7af4545ddaf"
+  "sha256": "c93383ad647997d9b4e231c00000bf61b1335277b7d0f6abb0dbb3f13e3e27da"
  }
 ]
