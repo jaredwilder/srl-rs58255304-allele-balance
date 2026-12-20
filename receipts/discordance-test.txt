@@ -1,6 +1,6 @@
-full-depth runs: 18
-tract-spanning reads: 4C=220 5C=4 3C=0 total=224
-observed five-C share: 0.0179
-95% Clopper-Pearson interval: 0.0049 to 0.0451
+full-depth runs: 75
+tract-spanning reads: 4C=711 5C=66 3C=0 total=777
+observed five-C share: 0.0849
+95% Clopper-Pearson interval: 0.0663 to 0.1068
 gnomAD ALL five-C frequency: 0.5428
-exact two-sided binomial p-value vs gnomAD: 1.51e-68
+exact two-sided binomial p-value vs gnomAD: 7.43e-163

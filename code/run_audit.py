@@ -14,15 +14,18 @@ OUT = os.path.join(HERE, "..", "receipts", "run-audit.tsv")
 CAP = 15000000
 
 rows = []
-for folder, label in (("res", "FULL-DEPTH-OR-SHORT"), ("res-truncated", "QUARANTINED")):
+seen = set()
+# One row per run. A run's current result in res/ wins over any older copy in res-truncated/,
+# so a run that was quarantined and later re-run is counted once, by its current result.
+for folder in ("res", "res-truncated"):
     for path in sorted(glob.glob(os.path.join(RECEIPTS, folder, "*.tsv"))):
         with open(path) as f:
             for r in csv.DictReader(f, delimiter="\t"):
+                if r["run"] in seen:
+                    continue
+                seen.add(r["run"])
                 reads = int(r["reads"])
-                if label == "QUARANTINED":
-                    status = "TRUNCATED-QUARANTINED"
-                else:
-                    status = "FULL-DEPTH" if reads >= CAP else "TRUNCATED-QUARANTINED"
+                status = "FULL-DEPTH" if (folder == "res" and reads >= CAP) else "TRUNCATED-QUARANTINED"
                 rows.append([status, r["study"], r["run"], r["sample"], reads,
                              r["exon2_reads"], r["n3"], r["n4"], r["n5"], r["n_other"]])
 

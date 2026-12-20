@@ -1,0 +1,3 @@
+donors: 72 {'het': 3, 'hom_alt_4C': 35, 'hom_ref_5C': 6, 'low_reads': 13, 'no_tract_reads': 15}
+het donors with >=10 allele reads: 3
+NOT TESTABLE YET: fewer than 40 het donors with >=10 allele reads

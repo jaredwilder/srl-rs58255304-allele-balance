@@ -11,7 +11,8 @@ import csv, glob, statistics, sys, collections
 rows = []
 for path in glob.glob(sys.argv[1] + "/*.tsv"):
     with open(path) as f:
-        rows += list(csv.DictReader(f, delimiter="\t"))
+        # Full-depth runs only: the locked question is the first 15,000,000 reads of each run.
+        rows += [r for r in csv.DictReader(f, delimiter="\t") if int(r["reads"]) >= 15000000]
 
 donor = collections.defaultdict(lambda: collections.Counter())
 for r in rows:

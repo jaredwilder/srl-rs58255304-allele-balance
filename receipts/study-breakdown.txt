@@ -1,0 +1,29 @@
+full-depth runs: 75   donors: 72
+
+Five-C share of tract-spanning reads, by study (right-flank count)
+SRP602591  runs 38  donors 38  4C  438  5C   8
+                  five-C    8 of  446 =   1.8%  (95% CI  0.8% to  3.5%)
+   platform {'Illumina NovaSeq 6000': 38}; library {'cDNA': 38}
+   left-anchor (no right flank required): five-C 5 of 277 = 1.8%  (24 runs)
+SRP526608  runs 23  donors 23  4C   81  5C  27
+                  five-C   27 of  108 =  25.0%  (95% CI 17.2% to 34.3%)
+   platform {'Illumina NovaSeq 6000': 23}; library {'cDNA': 23}
+   left-anchor (no right flank required): five-C 27 of 117 = 23.1%  (23 runs)
+SRP439857  runs 11  donors  8  4C  138  5C  30
+                  five-C   30 of  168 =  17.9%  (95% CI 12.4% to 24.5%)
+   platform {'Illumina NovaSeq 6000': 11}; library {'cDNA': 8, 'PolyA': 3}
+   left-anchor (no right flank required): five-C 30 of 182 = 16.5%  (11 runs)
+SRP614107  runs  3  donors  3  4C   54  5C   1
+                  five-C    1 of   55 =   1.8%  (95% CI  0.0% to  9.7%)
+   platform {'Illumina NovaSeq X Plus': 3}; library {'PolyA': 3}
+   left-anchor (no right flank required): five-C 1 of 63 = 1.6%  (3 runs)
+
+POOLED         five-C   66 of  777 =   8.5%  (95% CI  6.6% to 10.7%)
+POOLED left-anchor: five-C 63 of 639 = 9.9%  (61 runs with the column)
+
+donors with spanning reads: 57
+donors called heterozygous (>=3 four-C and >=3 five-C): 3
+  SAMN35442186  4C 14  5C 4  study SRP439857
+  SAMN35442195  4C 20  5C 4  study SRP439857
+  SAMN50104042  4C 8  5C 3  study SRP602591
+pre-registered gate: 40 heterozygous donors; currently 3
