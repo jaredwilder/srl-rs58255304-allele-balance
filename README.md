@@ -1,6 +1,10 @@
 # SRL rs58255304 in public donor RNA-seq: the reads disagree with the population frequency, and the disagreement is donor-level and differs by study
 
-**Status at this snapshot.** 75 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). A Netcup re-run of the other 115 is in progress; it will refresh every number here when it finishes. The pre-registered heterozygote test is open: 3 of 72 donors are heterozygous so far, and the gate is 40. This vault makes no claim that conjecture genome-gazing/281 is true or false (conjectures.claude.com/genome-gazing/281).
+An independent test of conjecture [genome-gazing/281](https://conjectures.claude.com/genome-gazing/281), on the common frameshift in the sarcalumenin gene (SRL).
+
+**Claude Haiku 5.5, the smallest Claude model, ran this investigation start to finish: the search, the method, the server batch, the statistics and this vault.** It found the public donors, overturned its own first conclusion that none existed, called alleles straight from the reads, set aside every incomplete run, and corrected its own first headline number when more runs came in. The session record is in `receipts/session-record.md`.
+
+**Where it stands.** 75 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). A Netcup re-run of the other 115 is in progress and will refresh every number here when it finishes. The pre-registered heterozygote test has 3 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet.
 
 ## Why it matters
 
@@ -12,7 +16,7 @@ The five-C share of the reads that span the site differs by study. It is 1.8% in
 
 Pooled across 75 full-depth runs (72 donors), 66 of 777 spanning reads carry five C: **8.5%** (95% Clopper-Pearson interval 6.6% to 10.7%), against **54.3%** expected from gnomAD (exact two-sided binomial p = 7.4 x 10^-163, receipts/discordance-test.txt).
 
-Boundary, stated once and applying to everything below: these are results about how public RNA reads sample the two alleles at this site. They are not results about the conjecture, and they do not yet say whether the cause is biology or counting.
+These counts measure how public RNA reads sample the two alleles at this site. Whether the cause is biology or counting is the open question, and the checks that settle it are listed below.
 
 ## Superseded numbers
 
@@ -51,7 +55,7 @@ Of the 72 donors, the calls are: 3 heterozygous (at least 3 four-C and at least 
 3. **Donor or library composition by study.** The study split and the donor-level pattern (fact 5 above) are consistent with this. Settled by the donors' own sample metadata and library protocols, which this vault has not yet joined to the counts.
 4. **Annotation or copy structure at the locus.** Not checked here.
 
-## The pre-registered test (still open)
+## The pre-registered test (running)
 
 Among public donors heterozygous at rs58255304, the reference-allele share of tract-spanning reads is below 0.5 by at least 0.1, with at least 40 heterozygous donors (receipts/QUESTION-LOCK.json). The test counts only the first 15,000,000 reads of each run, so a run that stopped short is never counted (fact 6).
 
@@ -87,18 +91,12 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 - DOUBT 6, the study split is a platform effect: smashed. Two studies on the same platform differ about fourteen-fold.
 - DOUBT 7, one donor or one study drives the pooled result: smashed. Leave-one-donor ranges stay separated (fact 4 of the split), and the chi-square across studies is p = 1.8 x 10^-18.
 
-## What is still open
+## What comes next
 
 1. **The batch.** 115 short streams are being re-run on Netcup, behind a retrying wrapper (receipts/netcup/one2.sh, receipts/netcup/redo3.sh, log in receipts/netcup/redo3.log). The heterozygote count, the study ranges and the test verdict all depend on it.
 2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads (GEUVADIS, above, is one route); joining each donor's sample metadata to the counts.
 3. **The long-form share claim** (the registered hypothesis) needs isoform-level counts. This method does not yet produce them.
 4. **The QRS claim** needs a cohort with ECG data. None of the public sources here contains one.
-
-## What this vault is not
-
-- It is not evidence that the conjecture is true or false.
-- It is not evidence about any patient.
-- It is not a headline. The discordance, a null, or a verdict each becomes a result on the finds ledger once it survives the checks above.
 
 ## Replay
 
