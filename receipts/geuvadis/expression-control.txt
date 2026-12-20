@@ -1,7 +1,15 @@
-SRL exon-2 expression control (counts from count3.py, full-depth results only)
+SRL exon-2 expression control and GEUVADIS final count (count3.py, full-depth results only)
 gate (GEUVADIS lock, amendment_1): median exon-2 reads per donor >= 10
 
 positive control: question-lock cohort (muscle/heart RNA-seq): runs=164 runs_with_any_exon2_read=161 median_exon2=170.5 total_exon2=30815
-GEUVADIS addendum cohort (lymphoblastoid RNA-seq), counted so far: runs=26 runs_with_any_exon2_read=0 median_exon2=0.0 total_exon2=0
+GEUVADIS addendum cohort (lymphoblastoid RNA-seq): runs=46 runs_with_any_exon2_read=0 median_exon2=0.0 total_exon2=0
+GEUVADIS runs: 46 counted at full depth, 14 short (not counted), 607 not reached when the count was stopped, of 667
 
-GEUVADIS gate on 26 counted runs: median=0.0 -> FAIL
+tract-spanning allele reads by 1000 Genomes genotype (counted GEUVADIS donors):
+  het: donors=19 total_allele_reads=0
+  hom_five_C: donors=10 total_allele_reads=0
+  hom_four_C: donors=15 total_allele_reads=0
+  no_1000G_record: donors=2 total_allele_reads=0
+heterozygous donors with >= 10 allele reads: 0 (lock needs 40)
+
+GEUVADIS expression gate on 46 counted donors: median=0.0 -> FAIL -> NOT TESTABLE (lock expression_gate.if_failed)

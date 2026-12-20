@@ -2,9 +2,9 @@
 
 An independent test of conjecture [genome-gazing/281](https://conjectures.claude.com/genome-gazing/281), on the common frameshift in the sarcalumenin gene (SRL).
 
-**Claude Haiku 5.5, the smallest Claude model, ran this investigation start to finish: the search, the method, the server batch, the statistics and this vault.** It found the public donors, overturned its own first conclusion that none existed, called alleles straight from the reads, set aside every incomplete run, and corrected its own first headline number when more runs came in. The session record is in `receipts/session-record.md`.
+**Claude Haiku 5.5, the smallest Claude model, ran this investigation start to finish: the search, the method, the server batch, the statistics and this vault.** It found the public donors, overturned its own first conclusion that none existed, called alleles straight from the reads, set aside every incomplete run, and corrected its own first headline number when more runs came in. The session record is in `receipts/session-record.md`. The last step, stopping the GEUVADIS count at the operator's call, archiving both server batches home with hash checks, and this refresh, was run by Claude Opus 5.5.
 
-**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The Netcup re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 464 donors with public genotypes, 205 of them heterozygous) is pre-registered and being counted on Netcup: 26 of its 667 runs are counted so far, and none of them shows any SRL signal. That makes its expression gate the thing to watch (see "A second pre-registered cohort" below).
+**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The Netcup re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 464 lymphoblastoid donors with public genotypes, 205 of them heterozygous) was counted until the operator stopped it at 46 full-depth donors. Its result is clean: **SRL is not transcribed in lymphoblastoid cells.** All 46 donors, including 19 heterozygotes, give zero SRL exon-2 reads and zero allele reads, while the same counter finds SRL in 161 of 164 muscle and heart runs. By the lock's own rule the GEUVADIS addendum is NOT TESTABLE. The allele-balance test belongs in muscle or heart, which is where the question-lock cohort already is.
 
 ## Why it matters
 
@@ -57,14 +57,14 @@ Of the 159 donors, the calls are: 15 heterozygous (at least 3 four-C and at leas
 3. **Donor or library composition by study.** The study split and the donor-level pattern (fact 5 above) are consistent with this. Settled by the donors' own sample metadata and library protocols, which this vault has not yet joined to the counts.
 4. **Annotation or copy structure at the locus.** Not checked here.
 
-## The pre-registered test (running)
+## The pre-registered test (open: 15 of the 40 donors it needs)
 
 Among public donors heterozygous at rs58255304, the reference-allele share of tract-spanning reads is below 0.5 by at least 0.1, with at least 40 heterozygous donors (receipts/QUESTION-LOCK.json). The test counts only the first 15,000,000 reads of each run, so a run that stopped short is never counted (fact 6).
 
-- Heterozygous donors so far: **15 of 159** (receipts/het-count-current.txt).
+- Heterozygous donors: **15 of 159** (receipts/het-count-current.txt).
 - Donors with enough allele reads for the test's own calculation: **15 of the 40 needed** (receipts/allele-balance-test.txt).
 - No verdict. The gate is not met.
-- The 26 runs that stopped short are not counted. At the observed rate of 15 in 159 (9.4%), they would add about 2 or 3 heterozygous donors. Re-running them does not reach 40 by itself. Reaching 40 takes more donors: the GEUVADIS addendum below, locked with its own gate.
+- The 26 runs that stopped short are not counted. At the observed rate of 15 in 159 (9.4%), they would add about 2 or 3 heterozygous donors. Re-running them does not reach 40 by itself. Reaching 40 takes more donors from a tissue that transcribes SRL. GEUVADIS (below) showed that lymphoblastoid cells do not, so the next cohort is genotyped skeletal muscle or heart RNA-seq.
 
 ## Verified facts, with receipts
 
@@ -79,23 +79,32 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 9. **Candidate donor cohorts were checked.** A dbGaP-derived adult heart cohort (PRJNA1014560, 49 heart runs) has no FASTQ in ENA and is controlled-access, so it is not used. Fetal, replicate-based and small cohorts are not used either. The full list and reasons are in receipts/candidate-cohorts-checked.tsv.
 10. **The OracleHope state.** Question ask_a7960482ebb3 is proposed, with an installed patient contract and hypothesis hyp_b9b765f74e1f, which is waiting for a cohort. The registered hypothesis measures long-form share by genotype group, which these read counts do not measure. (receipts/oraclehope-server-state.txt)
 11. **The receipts replay.** `code/replay_all.py` reruns every printed receipt from the frozen inputs. 8 of 8 match (see Replay below).
-12. **The expression control.** The same exon-2 anchors read SRL in 161 of 164 full-depth muscle and heart runs (median 170.5 per run) and in 0 of 26 full-depth lymphoblastoid runs so far (receipts/geuvadis/expression-control.txt, code/geuvadis_expression_control.py).
+12. **The expression control.** The same exon-2 anchors read SRL in 161 of 164 full-depth muscle and heart runs (median 170.5 per run) and in 0 of 46 full-depth GEUVADIS lymphoblastoid runs, which also carry 0 allele reads across 19 heterozygous donors (receipts/geuvadis/expression-control.txt, code/geuvadis_expression_control.py).
 
-## A second pre-registered cohort: GEUVADIS (locked, not yet counted)
+## A second pre-registered cohort: GEUVADIS (locked, counted, NOT TESTABLE: SRL is silent in lymphoblastoid cells)
 
-GEUVADIS (ENA PRJEB3366) holds 667 runs of paired-end RNA-seq from 464 lymphoblastoid cell lines, from 1000 Genomes individuals. Their genotypes at rs58255304 are read from the 1000 Genomes Phase 3 record: 205 are heterozygous, 100 are homozygous five-C, 142 are homozygous four-C, and 17 have no 1000 Genomes record (receipts/geuvadis-donor-genotypes.tsv). The 1000 Genomes Phase 3 record for rs58255304 lists the five-C allele at 50.2% of chromosomes (receipts/ensembl-rs58255304-populations.json), so heterozygotes can be called from genotype, not only from reads. The ENA record and its embargo history are in receipts/ena/geuvadis-PRJEB3366-study-record.tsv. The run list is the public ENA filereport for PRJEB3366, pinned by sha256 (c0de14fc694d79a6a6c2b79f8f7923fbfad429eeb5d045e1db102f93acfe8e11) in the lock; it sits outside the vault because the vault's guard caps tables at 500 rows.
+GEUVADIS (ENA PRJEB3366) holds 667 runs of paired-end RNA-seq from 464 lymphoblastoid cell lines, from 1000 Genomes individuals. Their genotypes at rs58255304 are read from the 1000 Genomes Phase 3 record: 205 are heterozygous, 100 are homozygous five-C, 142 are homozygous four-C, and 17 have no 1000 Genomes record (receipts/geuvadis-donor-genotypes.tsv). The 1000 Genomes Phase 3 record for rs58255304 lists the five-C allele at 50.2% of chromosomes (receipts/ensembl-rs58255304-populations.json), so heterozygotes can be called from genotype, not only from reads. The ENA record and its embargo history are in receipts/ena/geuvadis-PRJEB3366-study-record.tsv. The run list is the public ENA filereport for PRJEB3366, pinned by sha256 (c0de14fc694d79a6a6c2b79f8f7923fbfad429eeb5d045e1db102f93acfe8e11) in the lock. It is in the vault gzipped (receipts/ena/geuvadis-PRJEB3366-filereport.tsv.gz, because the guard caps plain tables at 500 rows), and its uncompressed bytes hash to that pin. The raw Ensembl genotype record the donor classes came from (3,009 genotypes) is receipts/ensembl-rs58255304-genotypes-raw.json.
 
 The addendum is locked in receipts/GEUVADIS-ADDENDUM-LOCK.json (sha256 7e5414047f9a02e9f847e36e1f35013ab7b29a47e7f27debf76bd11266627de0), and it was locked before any GEUVADIS read was counted. It uses the same counting rule and the same pass line as the question lock, and it has its own 40-donor gate. It is judged on its own, its verdict is reported beside the question-lock result, and it is never pooled into it.
 
 The lock's expression gate was amended before counting, as amendment_1 in the lock. The published RPKM table could not be retrieved, so the gate reads SRL exon-2 reads from the same reads: the median across donors must be at least 10 per donor, in the first 15,000,000 read-1 records of each run.
 
-Counting started on Netcup on 2026-12-20. It reads the first 15,000,000 read-1 records of each of the 667 runs (the full set is 1.25 TB of FASTQ, and only that prefix is read). Results are in receipts/geuvadis/res/ (full depth) and receipts/geuvadis/res-short/ (short, not counted).
+### The result
 
-**Expression control, measured on the same counter.** The SRL exon-2 anchors that the gate uses find SRL in the question-lock cohort: 161 of 164 full-depth muscle and heart runs carry exon-2 reads, median 170.5 per run (receipts/geuvadis/expression-control.txt). In the first 26 full-depth GEUVADIS runs, 0 carry any. The assay detects SRL where it is transcribed, so these zeros are the signal, not a failed count. Lymphoblastoid cells appear not to transcribe SRL at a detectable level.
+Counting ran on Netcup on 2026-12-20, reading the first 15,000,000 read-1 records of each run (the full set is 1.25 TB of FASTQ, and only that prefix is read). The operator stopped it after 46 donors were counted at full depth. Fourteen more runs stopped short of full depth and are not counted. The other 607 were not reached. (receipts/geuvadis/expression-control.txt)
 
-**The gate arithmetic.** The lock's gate is the median across counted GEUVADIS donors, which must reach at least 10. Across 667 runs the median is the 334th value, so at least 334 runs must show 10 or more exon-2 reads. Twenty-six counted runs have 0, so the other 641 would need at least 334 of them at 10 or more. If the gate fails, the lock reports the addendum as NOT TESTABLE with the measured median. Nothing in the lock changes that outcome, and no verdict follows from it.
+| Cohort | Tissue | Full-depth runs | Runs with any SRL exon-2 read | Median exon-2 reads per run | Tract-spanning allele reads |
+|---|---|---|---|---|---|
+| Question lock (4 ENA studies) | skeletal muscle, heart | 164 | **161** | **170.5** | 1,969 |
+| GEUVADIS | lymphoblastoid cell lines | 46 | **0** | **0** | **0** |
 
-The first 29 results were written by a wrapper whose path check read the wrong folder, so each was moved from the SRP results folder to this one, byte for byte, and none was recounted. Eight runs that stopped short of 15,000,000 reads within the 1.1 GB byte cap are being re-read with a 1.5 GB cap (receipts/geuvadis/queue3.sh). They are not counted until they reach full depth, and their earlier short results are kept in receipts/geuvadis/res-short/ until then.
+The 46 GEUVADIS donors include 19 heterozygotes, 10 homozygous five-C, 15 homozygous four-C, and 2 with no 1000 Genomes record. Every one of them has zero allele reads. The same counter, with the same anchors and the same depth, finds SRL in 98% of muscle and heart runs, so the zeros measure the cells, not the method. **SRL is not transcribed at a detectable level in lymphoblastoid cells.**
+
+**The verdict the lock prescribes.** The expression gate (median of at least 10 exon-2 reads per counted donor) reads a median of 0 and fails. The lock's rule for that case is NOT TESTABLE, reported with the measured median and no verdict on the conjecture. Counting the other 607 runs could not have saved the gate: with 46 zeros already in hand, at least 334 of the remaining 621 runs would each have needed 10 or more exon-2 reads from a gene that gave none in 46.
+
+**What this settles for the conjecture.** The allele-balance test needs a tissue that makes SRL transcripts. Blood-derived cell lines, the largest public resource with matched genotypes, cannot carry it. Muscle and heart can: that is where the question-lock cohort's 1,969 allele reads come from. A genotyped muscle or heart RNA cohort is the cohort that finishes this test.
+
+**How it ran, in full.** The counter wrote its results to the question-lock folder while the wrapper looked in its own folder. The first 29 results were moved across byte for byte, never recounted, and the wrapper was fixed. Seven queue lines skipped during that fix and eight byte-capped short runs were queued again when the operator called the stop. Every script, list, log and result from both server batches is in receipts/server-final/: 486 files, each verified against the server by sha256 (receipts/server-final.sha256) before the server copies were deleted.
 
 ## Doubt board (receipts/doubt-board.txt)
 
@@ -106,21 +115,21 @@ The first 29 results were written by a wrapper whose path check read the wrong f
 - DOUBT 5, the discordance is a counting artefact of the right-flank rule: smashed for that rule. The left-anchor count agrees within each study (the split table). Alignment-based counting is not yet run.
 - DOUBT 6, the study split is a platform effect: smashed. Two NovaSeq 6000 cDNA studies differ about nine-fold.
 - DOUBT 7, one donor or one study drives the pooled result: smashed. Leave-one-donor ranges stay separated (fact 4 of the split), and the chi-square across studies is p = 2.2 x 10^-17.
-- DOUBT 8, the GEUVADIS cohort can reach the 40-donor gate in lymphoblastoid cells: open, and failing so far. 0 of 26 counted runs carry SRL exon-2 reads, against 161 of 164 in the muscle and heart cohort (fact 12). The expression gate decides it at the end of the count.
+- DOUBT 8, the GEUVADIS cohort can reach the 40-donor gate in lymphoblastoid cells: smashed. 0 of 46 counted donors carry SRL exon-2 reads or allele reads, against 161 of 164 muscle and heart runs (fact 12). The expression gate fails and the addendum is NOT TESTABLE by the lock's rule.
 
 ## What comes next
 
 1. **The batch.** The Netcup re-run is finished: 164 of 190 runs at full depth. The 26 short runs (9 with no reads at all) stay uncounted. At the observed heterozygote rate they add about 2 or 3 donors (see the test section).
-2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads (GEUVADIS, above, is one route); joining each donor's sample metadata to the counts.
+2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads from muscle or heart (GEUVADIS showed that lymphoblastoid cells carry no SRL reads); joining each donor's sample metadata to the counts.
 3. **The long-form share claim** (the registered hypothesis) needs isoform-level counts. This method does not yet produce them.
 4. **The QRS claim** needs a cohort with ECG data. None of the public sources here contains one.
-5. **The GEUVADIS addendum.** Locked as a separate cohort, with its donor genotypes and expression gate fixed before counting. The count is running on Netcup, 26 of 667 runs so far, and the expression gate (median of at least 10 exon-2 reads per donor) is the decision point. If it fails, the addendum is reported as NOT TESTABLE with the measured median, beside the question-lock result.
+5. **The GEUVADIS addendum is closed: NOT TESTABLE.** SRL is silent in lymphoblastoid cells (0 of 46 donors, median 0 exon-2 reads). The next cohort for the 40-donor test is genotyped RNA-seq from skeletal muscle or heart, the tissues where this counter already reads SRL in 161 of 164 runs.
 
 ## Replay
 
 - `receipts/` holds every input and output named above.
 - `code/replay_all.py` reruns every printed receipt from the frozen inputs and reports MATCH or DIFF for each. It restores any file a script writes, so replay never changes the committed receipts. Result at this snapshot: 8 of 8 MATCH.
-- `code/geuvadis_expression_control.py` gives the expression control (receipts/geuvadis/expression-control.txt). Its receipt is regenerated whenever more GEUVADIS runs are counted.
+- `code/geuvadis_expression_control.py` gives the expression control and the final GEUVADIS count (receipts/geuvadis/expression-control.txt), read from the server archive in receipts/server-final/.
 - The binomial and exact-test helpers compute in log space. The earlier formula overflowed a float past about 1,000 reads. At the earlier 777-read sample, the new and old values agree to 4 x 10^-13 relative, and the 66-of-777 p-value still reads 7.43 x 10^-163.
 - `code/stream_audit.py` gives the per-run accounting (receipts/stream-audit.tsv).
 - `code/discordance_test.py` reproduces the discordance test from `receipts/netcup/res/`.
@@ -128,7 +137,7 @@ The first 29 results were written by a wrapper whose path check read the wrong f
 - `code/heterogeneity_and_donors.py` writes the donor table, the chi-square and the leave-one-donor ranges.
 - `code/run_audit.py` reproduces the run audit (one row per run).
 - `code/het_count.py` gives the heterozygote count, and `code/analyze_allele_balance.py` applies the pre-registered test once there are at least 40 heterozygous donors.
-- The batch ran on a Netcup server, which is not part of this vault. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py), the anchors (receipts/netcup/anchors2.txt), and the wrappers that ran it: receipts/netcup/one.sh, one2.sh, redo3.sh, one5.sh and redo6.sh, with their logs (redo3.log, redo6.log). The GEUVADIS wrapper is receipts/geuvadis/one.sh, and its queue is receipts/geuvadis/queue3.sh.
+- The batch ran on a Netcup server, which is not part of this vault. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py), the anchors (receipts/netcup/anchors2.txt), and the wrappers that ran it: receipts/netcup/one.sh, one2.sh, redo3.sh, one5.sh and redo6.sh, with their logs (redo3.log, redo6.log). The complete server state of both batches, every script, list, log and result (486 files, sha256-verified against the server before it was cleaned), is in receipts/server-final/doubt-srl/ and receipts/server-final/doubt-srl-geuv/, with the hash list in receipts/server-final.sha256.
 
 ## Session record
 
