@@ -1,27 +1,27 @@
-DONOR TABLE: 72 donors -> receipts/donor-table.tsv
+DONOR TABLE: 159 donors -> receipts/donor-table.tsv
 
 Calls across all donors:
-  het             3
-  hom_alt_4C      35
-  hom_ref_5C      6
-  low_reads       13
-  no_tract_reads  15
+  het             15
+  hom_alt_4C      80
+  hom_ref_5C      12
+  low_reads       26
+  no_tract_reads  26
 
 Study heterogeneity (five-C vs four-C, read level):
-  SRP602591  five-C 8 of 446
-  SRP526608  five-C 27 of 108
-  SRP439857  five-C 30 of 168
-  SRP614107  five-C 1 of 55
-chi-square, 4 studies, df=3: 85.72, p = 1.82e-18
+  SRP602591  five-C 10 of 626
+  SRP526608  five-C 38 of 254
+  SRP439857  five-C 95 of 657
+  SRP614107  five-C 30 of 432
+chi-square, 4 studies, df=3: 80.67, p = 2.21e-17
 
 Leave-one-donor range of the five-C share, within each study:
-  SRP602591  all donors 1.8%   leave-one-out min 1.1%  max 2.0%
-  SRP526608  all donors 25.0%   leave-one-out min 22.9%  max 30.7%
-  SRP439857  all donors 17.9%   leave-one-out min 13.8%  max 27.0%
-  SRP614107  all donors 1.8%   leave-one-out min 0.0%  max 4.5%
+  SRP602591  all donors 1.6%   leave-one-out min 1.1%  max 1.7%
+  SRP526608  all donors 15.0%   leave-one-out min 13.9%  max 16.3%
+  SRP439857  all donors 14.5%   leave-one-out min 13.3%  max 15.8%
+  SRP614107  all donors 6.9%   leave-one-out min 6.3%  max 7.6%
 
 Within-study spread (donors with at least one spanning read):
-  SRP602591  donors 27  median donor five-C share 0.0%  donors with any five-C read 5
-  SRP526608  donors 19  median donor five-C share 100.0%  donors with any five-C read 16
-  SRP439857  donors 8  median donor five-C share 22.2%  donors with any five-C read 7
-  SRP614107  donors 3  median donor five-C share 0.0%  donors with any five-C read 1
+  SRP602591  donors 41  median donor five-C share 0.0%  donors with any five-C read 6
+  SRP526608  donors 33  median donor five-C share 100.0%  donors with any five-C read 24
+  SRP439857  donors 29  median donor five-C share 15.6%  donors with any five-C read 21
+  SRP614107  donors 30  median donor five-C share 0.0%  donors with any five-C read 14

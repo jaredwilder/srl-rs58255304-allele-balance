@@ -1,9 +1,9 @@
 runs in batch: 190
-FULL-DEPTH      75
+FULL-DEPTH      164
 COMPLETE-SMALL  0
-SHORT-STREAM    115
+SHORT-STREAM    26
 NO-RESULT       0
 ENA read counts loaded for 190 runs
 SHORT-STREAM counted reads: min 0, max 13001487
-SHORT-STREAM ENA read counts: median 53177946
-runs with 0 counted reads: 37
+SHORT-STREAM ENA read counts: median 56888836
+runs with 0 counted reads: 9

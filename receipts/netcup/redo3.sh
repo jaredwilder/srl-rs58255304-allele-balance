@@ -3,6 +3,7 @@
 # full-depth (>= 15,000,000 reads) result. Short results are MOVED to res-short/, never deleted.
 while pgrep -x xargs > /dev/null; do sleep 120; done
 cd /srv/doubt-srl
+mkdir -p res-short
 awk -F'\t' '{print $1" "$2" "$3" "$4}' runs.tsv | while read s r sm u; do
   f=res/$r.tsv
   if [ -s "$f" ]; then

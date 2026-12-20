@@ -12,4 +12,5 @@ for r in rows:
     per[r["sample"]][0] += int(r["n4"])
     per[r["sample"]][1] += int(r["n5"])
 het = [s for s, (a4, a5) in per.items() if a4 >= 3 and a5 >= 3]
-print("HET %d donors_seen %d runs %d" % (len(het), len(per), len(rows)))
+runs = sum(1 for r in rows if r["run"] != "run")  # header rows excluded
+print("HET %d donors_seen %d runs %d" % (len(het), len(per), runs))

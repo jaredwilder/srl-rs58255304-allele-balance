@@ -18,18 +18,36 @@ P0 = 0.5428  # gnomAD exomes, ALL, five-C allele (receipts/gnomad-frequencies.tx
 
 
 def binom_pmf(k, n, p):
-    return math.comb(n, k) * p ** k * (1 - p) ** (n - k)
+    # Log space: math.comb(n, k) overflows a float once n passes about 1,030 reads.
+    if p <= 0.0:
+        return 1.0 if k == 0 else 0.0
+    if p >= 1.0:
+        return 1.0 if k == n else 0.0
+    log_pmf = (math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+               + k * math.log(p) + (n - k) * math.log1p(-p))
+    return math.exp(log_pmf)
 
 
-def exact_two_sided(k, n, p):
-    """Sum of probabilities no larger than the observed outcome's (standard exact two-sided test)."""
-    pk = binom_pmf(k, n, p)
-    total = 0.0
-    for i in range(n + 1):
-        pi = binom_pmf(i, n, p)
-        if pi <= pk * (1 + 1e-9):
-            total += pi
-    return min(1.0, total)
+def log_binom_pmf(k, n, p):
+    return (math.lgamma(n + 1) - math.lgamma(k + 1) - math.lgamma(n - k + 1)
+            + k * math.log(p) + (n - k) * math.log1p(-p))
+
+
+def exact_two_sided_log10(k, n, p):
+    """log10 of the exact two-sided binomial p-value: the sum of probabilities no larger than the
+    observed outcome's, computed in log space so a far-tail p-value does not underflow to 0."""
+    lpk = log_binom_pmf(k, n, p)
+    logs = [log_binom_pmf(i, n, p) for i in range(n + 1)]
+    kept = [li for li in logs if li <= lpk + 1e-9]
+    top = max(kept)
+    ln_total = top + math.log(sum(math.exp(li - top) for li in kept))
+    return min(0.0, ln_total / math.log(10))
+
+
+def format_p(log10_p):
+    """Scientific text from log10 p, safe for any depth (e.g. 7.430e-163 or 1.2e-400)."""
+    e = math.floor(log10_p)
+    return "%.3fe%d" % (10 ** (log10_p - e), e)
 
 
 def clopper_pearson(k, n, alpha=0.05):
@@ -84,7 +102,7 @@ def main():
     lo, hi = clopper_pearson(n5, n)
     print("95%% Clopper-Pearson interval: %.4f to %.4f" % (lo, hi))
     print("gnomAD ALL five-C frequency: %.4f" % P0)
-    print("exact two-sided binomial p-value vs gnomAD: %.3g" % exact_two_sided(n5, n, P0))
+    print("exact two-sided binomial p-value vs gnomAD: %s" % format_p(exact_two_sided_log10(n5, n, P0)))
 
 
 if __name__ == "__main__":
