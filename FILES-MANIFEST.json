@@ -9,7 +9,7 @@
  },
  {
   "path": "README.md",
-  "sha256": "53ff53e0dbe1a12fa0b4021265209afde77dbe60e67a6e2fdef834be0484c507"
+  "sha256": "a3215284fcfc0e532507e65858d41101962240c923111470b36d53fa570b6c79"
  },
  {
   "path": "code/analyze_allele_balance.py",
@@ -42,6 +42,14 @@
  {
   "path": "code/study_breakdown.py",
   "sha256": "7676bc9b0c79e36405c906fe0f17d75235175ff49b86924ce98b165caa9ce2f0"
+ },
+ {
+  "path": "receipts/GEUVADIS-ADDENDUM-LOCK.json",
+  "sha256": "9d2b63c41500e6952a7cfdd236ff6929552bf9ecb66fde3764b6cda7635a6cb8"
+ },
+ {
+  "path": "receipts/GEUVADIS-ADDENDUM-LOCK.sha256",
+  "sha256": "818605eaa4f185720dec4b60ffe34d3e07db0d6fd27329c3bb856e27de745f56"
  },
  {
   "path": "receipts/QUESTION-LOCK.json",

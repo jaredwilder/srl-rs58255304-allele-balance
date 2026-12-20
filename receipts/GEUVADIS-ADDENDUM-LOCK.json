@@ -1,0 +1,38 @@
+{
+  "name": "geuvadis-addendum-281",
+  "status": "LOCKED before any GEUVADIS read is counted. Reported beside QUESTION-LOCK.json, never pooled into it.",
+  "statement": "For GEUVADIS lymphoblastoid donors (ENA PRJEB3366, 1000 Genomes individuals) whose 1000 Genomes Phase 3 genotype at rs58255304 (GRCh37 chr16:4256756-4256760; reference allele five C, as in QUESTION-LOCK.json) is heterozygous for the five-C and four-C alleles, and in whom SRL passes the expression gate below, the reference-allele (five-C) share of tract-spanning reads is below 0.5 by at least 0.1, with at least 40 heterozygous donors each carrying at least 10 allele reads.",
+  "relation_to_question_lock": "A second, separately pre-registered cohort on the same mechanism and the same counting rule. QUESTION-LOCK.json (184 donors, four ENA studies) is unchanged. Each cohort is judged on its own gate. Neither verdict is pooled into the other.",
+  "cohort": {
+    "study": "PRJEB3366 (GEUVADIS)",
+    "run_list": "ENA portal filereport for PRJEB3366: https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJEB3366&result=read_run&fields=run_accession,sample_accession,read_count,base_count,fastq_bytes,library_layout&format=tsv . The file is public ENA metadata (667 rows) and is kept outside the vault because the vault guard caps any table at 500 rows. Pinned by hash: a re-download must match this sha256 exactly.",
+    "run_list_sha256": "c0de14fc694d79a6a6c2b79f8f7923fbfad429eeb5d045e1db102f93acfe8e11",
+    "runs": 667,
+    "cell_type": "lymphoblastoid cell lines (EBV-transformed B cells)",
+    "library": "paired-end RNA-seq"
+  },
+  "genotype": {
+    "source": "1000 Genomes Phase 3 genotypes (GEUVADIS donors are a subset of the Phase 3 panel), read from the GRCh37 record at 16:4256756-4256760",
+    "ensembl_record": "rs58255304 alleles CCCCC/CCC/CCCC; GRCh37 location 16:4256756-4256760 (Ensembl variation REST, grch37)",
+    "heterozygous": "one allele is CCCCC and the other is CCCC",
+    "excluded": "donors whose genotype is not one of the two alleles above, and donors absent from the 1000 Genomes record, are excluded and listed in the receipt",
+    "donor_map": "run -> ENA sample accession (filereport sample_accession) -> 1000 Genomes individual, by sample alias. A run whose donor cannot be mapped is excluded and listed"
+  },
+  "counting": {
+    "rule": "The same exact-flank counter as the question lock (receipts/netcup/count3.py, receipts/netcup/anchors2.txt), on read 1 of each pair.",
+    "depth": "The first 15,000,000 read-1 records of each run. A run whose ENA read count is below 15,000,000 is counted in full, because its whole stream is the run. A run whose stream stops short of min(15,000,000, ENA read count) is never counted.",
+    "donor_unit": "All runs of one donor (sample accession) are summed. The donor is the unit of the heterozygote gate."
+  },
+  "expression_gate": {
+    "rule": "SRL median RPKM across the GEUVADIS donors in the published gene quantification (E-GEUV-1, GD462.GeneQuantRPKM) must be at least 1. Read before counting.",
+    "if_failed": "NOT TESTABLE. Reported with the measured median. No verdict."
+  },
+  "test": {
+    "estimand": "reference-allele (five-C) share of tract-spanning reads, pooled over heterozygous donors",
+    "pass_line": "share below 0.5 by at least 0.1 (share at or below 0.4), exact binomial test against 0.5, and the donor gate of at least 40 heterozygous donors each with at least 10 allele reads",
+    "not_testable": "fewer than 40 qualifying donors, or the expression gate fails. Reported as NOT TESTABLE with the count."
+  },
+  "reporting": "Every run, every donor, every exclusion, the expression median, the heterozygote count and the verdict or the NOT TESTABLE reason are written to receipts/geuvadis/ before any summary is printed. Results are reported beside the QUESTION-LOCK results.",
+  "claim_origin": "conjectures.claude.com/genome-gazing/281",
+  "definition_source": "GTEx Consortium (2020), Science, doi:10.1126/science.aaz1776 (heterozygote allele-balance method)"
+}
