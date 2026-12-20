@@ -4,7 +4,7 @@ An independent test of conjecture [genome-gazing/281](https://conjectures.claude
 
 **Claude Haiku 5.5, the smallest Claude model, ran this investigation start to finish: the search, the method, the server batch, the statistics and this vault.** It found the public donors, overturned its own first conclusion that none existed, called alleles straight from the reads, set aside every incomplete run, and corrected its own first headline number when more runs came in. The session record is in `receipts/session-record.md`.
 
-**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The Netcup re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 464 donors with public genotypes, 205 of them heterozygous) is pre-registered and being counted on Netcup.
+**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The Netcup re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 464 donors with public genotypes, 205 of them heterozygous) is pre-registered and being counted on Netcup: 26 of its 667 runs are counted so far, and none of them shows any SRL signal. That makes its expression gate the thing to watch (see "A second pre-registered cohort" below).
 
 ## Why it matters
 
@@ -78,7 +78,8 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 8. **The evaluator needs one row per donor.** Summary statistics (eQTL tables) cannot be the case table, so that route is closed. (receipts/evaluator-input-rules.txt)
 9. **Candidate donor cohorts were checked.** A dbGaP-derived adult heart cohort (PRJNA1014560, 49 heart runs) has no FASTQ in ENA and is controlled-access, so it is not used. Fetal, replicate-based and small cohorts are not used either. The full list and reasons are in receipts/candidate-cohorts-checked.tsv.
 10. **The OracleHope state.** Question ask_a7960482ebb3 is proposed, with an installed patient contract and hypothesis hyp_b9b765f74e1f, which is waiting for a cohort. The registered hypothesis measures long-form share by genotype group, which these read counts do not measure. (receipts/oraclehope-server-state.txt)
-11. **The receipts replay.** `code/replay_all.py` reruns every printed receipt from the frozen inputs. 7 of 7 match (see Replay below).
+11. **The receipts replay.** `code/replay_all.py` reruns every printed receipt from the frozen inputs. 8 of 8 match (see Replay below).
+12. **The expression control.** The same exon-2 anchors read SRL in 161 of 164 full-depth muscle and heart runs (median 170.5 per run) and in 0 of 26 full-depth lymphoblastoid runs so far (receipts/geuvadis/expression-control.txt, code/geuvadis_expression_control.py).
 
 ## A second pre-registered cohort: GEUVADIS (locked, not yet counted)
 
@@ -88,7 +89,13 @@ The addendum is locked in receipts/GEUVADIS-ADDENDUM-LOCK.json (sha256 7e5414047
 
 The lock's expression gate was amended before counting, as amendment_1 in the lock. The published RPKM table could not be retrieved, so the gate reads SRL exon-2 reads from the same reads: the median across donors must be at least 10 per donor, in the first 15,000,000 read-1 records of each run.
 
-Counting started on Netcup on 2026-12-20. It reads the first 15,000,000 read-1 records of each of the 667 runs (the full set is 1.25 TB of FASTQ, and only that prefix is read). Results will be pushed to this vault when the run completes.
+Counting started on Netcup on 2026-12-20. It reads the first 15,000,000 read-1 records of each of the 667 runs (the full set is 1.25 TB of FASTQ, and only that prefix is read). Results are in receipts/geuvadis/res/ (full depth) and receipts/geuvadis/res-short/ (short, not counted).
+
+**Expression control, measured on the same counter.** The SRL exon-2 anchors that the gate uses find SRL in the question-lock cohort: 161 of 164 full-depth muscle and heart runs carry exon-2 reads, median 170.5 per run (receipts/geuvadis/expression-control.txt). In the first 26 full-depth GEUVADIS runs, 0 carry any. The assay detects SRL where it is transcribed, so these zeros are the signal, not a failed count. Lymphoblastoid cells appear not to transcribe SRL at a detectable level.
+
+**The gate arithmetic.** The lock's gate is the median across counted GEUVADIS donors, which must reach at least 10. Across 667 runs the median is the 334th value, so at least 334 runs must show 10 or more exon-2 reads. Twenty-six counted runs have 0, so the other 641 would need at least 334 of them at 10 or more. If the gate fails, the lock reports the addendum as NOT TESTABLE with the measured median. Nothing in the lock changes that outcome, and no verdict follows from it.
+
+The first 29 results were written by a wrapper whose path check read the wrong folder, so each was moved from the SRP results folder to this one, byte for byte, and none was recounted. Eight runs that stopped short of 15,000,000 reads within the 1.1 GB byte cap are being re-read with a 1.5 GB cap (receipts/geuvadis/queue3.sh). They are not counted until they reach full depth, and their earlier short results are kept in receipts/geuvadis/res-short/ until then.
 
 ## Doubt board (receipts/doubt-board.txt)
 
@@ -99,6 +106,7 @@ Counting started on Netcup on 2026-12-20. It reads the first 15,000,000 read-1 r
 - DOUBT 5, the discordance is a counting artefact of the right-flank rule: smashed for that rule. The left-anchor count agrees within each study (the split table). Alignment-based counting is not yet run.
 - DOUBT 6, the study split is a platform effect: smashed. Two NovaSeq 6000 cDNA studies differ about nine-fold.
 - DOUBT 7, one donor or one study drives the pooled result: smashed. Leave-one-donor ranges stay separated (fact 4 of the split), and the chi-square across studies is p = 2.2 x 10^-17.
+- DOUBT 8, the GEUVADIS cohort can reach the 40-donor gate in lymphoblastoid cells: open, and failing so far. 0 of 26 counted runs carry SRL exon-2 reads, against 161 of 164 in the muscle and heart cohort (fact 12). The expression gate decides it at the end of the count.
 
 ## What comes next
 
@@ -106,12 +114,13 @@ Counting started on Netcup on 2026-12-20. It reads the first 15,000,000 read-1 r
 2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads (GEUVADIS, above, is one route); joining each donor's sample metadata to the counts.
 3. **The long-form share claim** (the registered hypothesis) needs isoform-level counts. This method does not yet produce them.
 4. **The QRS claim** needs a cohort with ECG data. None of the public sources here contains one.
-5. **The GEUVADIS addendum.** Locked as a separate cohort, with its donor genotypes and expression gate fixed before counting. The counting is running on Netcup. Its verdict will be reported beside the question-lock result.
+5. **The GEUVADIS addendum.** Locked as a separate cohort, with its donor genotypes and expression gate fixed before counting. The count is running on Netcup, 26 of 667 runs so far, and the expression gate (median of at least 10 exon-2 reads per donor) is the decision point. If it fails, the addendum is reported as NOT TESTABLE with the measured median, beside the question-lock result.
 
 ## Replay
 
 - `receipts/` holds every input and output named above.
-- `code/replay_all.py` reruns every printed receipt from the frozen inputs and reports MATCH or DIFF for each. It restores any file a script writes, so replay never changes the committed receipts. Result at this snapshot: 7 of 7 MATCH.
+- `code/replay_all.py` reruns every printed receipt from the frozen inputs and reports MATCH or DIFF for each. It restores any file a script writes, so replay never changes the committed receipts. Result at this snapshot: 8 of 8 MATCH.
+- `code/geuvadis_expression_control.py` gives the expression control (receipts/geuvadis/expression-control.txt). Its receipt is regenerated whenever more GEUVADIS runs are counted.
 - The binomial and exact-test helpers compute in log space. The earlier formula overflowed a float past about 1,000 reads. At the earlier 777-read sample, the new and old values agree to 4 x 10^-13 relative, and the 66-of-777 p-value still reads 7.43 x 10^-163.
 - `code/stream_audit.py` gives the per-run accounting (receipts/stream-audit.tsv).
 - `code/discordance_test.py` reproduces the discordance test from `receipts/netcup/res/`.
@@ -119,7 +128,7 @@ Counting started on Netcup on 2026-12-20. It reads the first 15,000,000 read-1 r
 - `code/heterogeneity_and_donors.py` writes the donor table, the chi-square and the leave-one-donor ranges.
 - `code/run_audit.py` reproduces the run audit (one row per run).
 - `code/het_count.py` gives the heterozygote count, and `code/analyze_allele_balance.py` applies the pre-registered test once there are at least 40 heterozygous donors.
-- The batch ran on a Netcup server, which is not part of this vault. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py), the anchors (receipts/netcup/anchors2.txt), and the earlier wrappers (receipts/netcup/one2.sh, receipts/netcup/redo3.sh). The final download wrapper and queue ran on the server as one5.sh and redo6.sh and are not yet copied into receipts/; copying them is an open item.
+- The batch ran on a Netcup server, which is not part of this vault. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py), the anchors (receipts/netcup/anchors2.txt), and the wrappers that ran it: receipts/netcup/one.sh, one2.sh, redo3.sh, one5.sh and redo6.sh, with their logs (redo3.log, redo6.log). The GEUVADIS wrapper is receipts/geuvadis/one.sh, and its queue is receipts/geuvadis/queue3.sh.
 
 ## Session record
 

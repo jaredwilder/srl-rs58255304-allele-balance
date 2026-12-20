@@ -1,12 +1,13 @@
 #!/bin/sh
-# $1 study  $2 run  $3 sample  $4 url
-# Keep only the first 1.1 GB of the compressed FASTQ (enough for 15,000,000 reads), resuming by
-# byte offset after a dropped connection. Count only what was read; short results are set aside.
-f=/srv/doubt-srl-geuv/res/$2.tsv
-[ -s "$f" ] && exit 0
+# $1 study  $2 run  $3 sample  $4 url  $5 expected depth (min of 15M and the ENA read count)
+# count3.py writes its result to /srv/doubt-srl/res/<run>.tsv (hard-coded). Read it there, then move it here.
+# Keep only the first CAP bytes of the compressed FASTQ (default 1.1 GB, enough for most runs' 15,000,000 reads),
+# resuming by byte offset after a dropped connection. Count only what was read; short results are set aside.
+out=/srv/doubt-srl-geuv/res/$2.tsv
+[ -s "$out" ] && exit 0
 mkdir -p /srv/doubt-srl-geuv/dl /srv/doubt-srl-geuv/res-short
 dl=/srv/doubt-srl-geuv/dl/$2_1.fastq.gz
-cap=1100000000
+cap=${CAP:-1100000000}
 i=0
 while :; do
   have=$(stat -c %s "$dl" 2>/dev/null || echo 0)
@@ -20,7 +21,11 @@ while :; do
   sleep 10
 done
 head -c $cap "$dl" | gzip -dc 2>/dev/null | head -n 60000000 | nice -n 10 python3 /srv/doubt-srl/count3.py "$1" "$2" "$3"
-n=$(awk -F'\t' 'NR==2{print $4}' "$f" 2>/dev/null)
-if [ "${n:-0}" -lt "$5" ] 2>/dev/null; then mv "$f" /srv/doubt-srl-geuv/res-short/$2.$(date +%s).tsv 2>/dev/null; fi
+src=/srv/doubt-srl/res/$2.tsv
+if [ -s "$src" ]; then
+  n=$(awk -F'\t' 'NR==2{print $4}' "$src")
+  if [ "${n:-0}" -lt "$5" ] 2>/dev/null; then d=res-short; else d=res; fi
+  mv -n "$src" "/srv/doubt-srl-geuv/$d/$2.tsv"
+fi
 rm -f "$dl"
 exit 0

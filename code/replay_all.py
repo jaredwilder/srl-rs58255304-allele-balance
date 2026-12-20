@@ -42,6 +42,7 @@ def main():
         ]
         stdin = b"".join(read_bytes(p) for p in sorted(glob.glob(os.path.join(RES, "*.tsv"))))
         cases.append(("het-count-current.txt", run_script("het_count.py", stdin_bytes=stdin)))
+        cases.append(("geuvadis/expression-control.txt", run_script("geuvadis_expression_control.py")))
         for name, produced in cases:
             path = os.path.join(RECEIPTS, name)
             same = os.path.exists(path) and read_bytes(path).replace(b"\r\n", b"\n") == produced.replace(b"\r\n", b"\n")

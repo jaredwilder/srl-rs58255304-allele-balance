@@ -9,7 +9,7 @@
  },
  {
   "path": "README.md",
-  "sha256": "44c6a0ab6069d3ec95d2cd68f84baa51fb2565c59fa79ee63acf88eb2f1b97ee"
+  "sha256": "5f14e48e2a4ee0ef82236272096854220bd925d29baba013d45d3f20263cc13c"
  },
  {
   "path": "code/analyze_allele_balance.py",
@@ -18,6 +18,10 @@
  {
   "path": "code/discordance_test.py",
   "sha256": "1fe85fa2a939d8f628999e41fc65a08c9cdd9a7e022a7806174d1c84c9696c43"
+ },
+ {
+  "path": "code/geuvadis_expression_control.py",
+  "sha256": "eb5b05ac8b8e4909c6651842a6cb595685c80643d1cbb7146f47d1c6f5e3c023"
  },
  {
   "path": "code/het_count.py",
@@ -29,7 +33,7 @@
  },
  {
   "path": "code/replay_all.py",
-  "sha256": "7ac7fd81000da11f4612b18f8afb003506347de598cd80558288a4a925f247b3"
+  "sha256": "189b68e6d19679898f48c69d536af7961a89844bfb0103b9f08e3e3e0a3a52fc"
  },
  {
   "path": "code/run_audit.py",
@@ -144,12 +148,156 @@
   "sha256": "fbc1a0ef33714c67edc9744957db48f988deccd190ad946a20ea00c109f1763e"
  },
  {
+  "path": "receipts/geuvadis/expression-control.txt",
+  "sha256": "01111afc614be230f34365197ec0a3606f7c9a65df4317644416d22761325be2"
+ },
+ {
   "path": "receipts/geuvadis/geuvadis-run-list-with-urls.list",
   "sha256": "96d52eadd276915bf7e485b43b2d2556f9fb77728629ea53c9e6b9c2a34b2704"
  },
  {
   "path": "receipts/geuvadis/one.sh",
-  "sha256": "3e4ce3e58243b877a5c57f248ba95549e37ebdf86bd5178d512ad1d16a123d23"
+  "sha256": "a060a159001d1aa93433b7de06c786e3f54feb65cd33a643c65535165706109b"
+ },
+ {
+  "path": "receipts/geuvadis/queue3.sh",
+  "sha256": "dd6312a2255bfa48001c94b4fb74b477964e12a2030421c5238e110b17267f98"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188045.tsv",
+  "sha256": "3c4d4824e552174459ec771b464af9323c21f2f25eeba7c2df48dfef77e2e314"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188046.tsv",
+  "sha256": "0d15c9837930e4666073b4cdf4bc69c07da5f50d5045e04548fd52757375c794"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188096.tsv",
+  "sha256": "3d4b865ba51dce061fe887b7ebf92f9880f272827fdccd7dfb5dddec8c3780e3"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188126.tsv",
+  "sha256": "56fa1fc0d93b9146ac7119c8a6d045c9fa97ee93326d0a6917ac8b84d6e9a578"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188127.tsv",
+  "sha256": "7850a6fe47aefd9622e68b9088cdb201df3ce3f694de5c0ff02ec7702acfb5bd"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188151.tsv",
+  "sha256": "f3ce0c54007e6d2f333848eb87cc2a810fd5d611a5be8cda3056ca63cc0de800"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188153.tsv",
+  "sha256": "da0f84749163588f1bb9a200d339ca77a9cbf97f66d7991e1770e1022ab5d5e3"
+ },
+ {
+  "path": "receipts/geuvadis/res-short/ERR188189.tsv",
+  "sha256": "aca44ee5869354aad2dde18efe9595e85806f785da3a76dac1edf01a98a7dd92"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188024.tsv",
+  "sha256": "0f716024f7889c1391fe3fa1e4ee93e859c33bccafc841f8201eaf3bbb6eea39"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188026.tsv",
+  "sha256": "b0f859796cb20baedb4c81182ccf8a8c245ace8e49e989995fb9082c8ab6170d"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188034.tsv",
+  "sha256": "4606eedbfd58d007f36c3f29c7e289127d8d68c7a56b53db5eb841fc2d3ff681"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188050.tsv",
+  "sha256": "39975b48f09556cb7aff5363ea83a0787b4db1ec5ec8b066ab86bbb7b5b3a0e8"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188060.tsv",
+  "sha256": "295b35eaad4bb2be2f5b0daa7fac132664d6db410788d1e095a2772c6789a001"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188061.tsv",
+  "sha256": "d334d7e19eb860fa943be5aca1239e9f9d6a1182f3464274474cc94a5365dccd"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188066.tsv",
+  "sha256": "9d92c98a19d88b79a46ca70ef79a2e6d0c0e07364fdc4f4a4dfc89882c93afb8"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188068.tsv",
+  "sha256": "91714332ee9ab12e1ca466e1f13a8470ed56a12e3b8a4e3971a2a94dedbab730"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188071.tsv",
+  "sha256": "250c3321e6847d864764b658f7917c9e1f51664971d7ad747d2c7598fd651523"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188086.tsv",
+  "sha256": "b4f37ae9412b52aeef7bb9f6fdad410ef15d23dd80529cfdca0cd263dde7ceb0"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188088.tsv",
+  "sha256": "f6808740368012bbbd68070c8ac6b07de853ddc3bcd697b17a666c6a1e92ddb6"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188093.tsv",
+  "sha256": "5f847563b560bc7d12a1c1dc2bf4afed78bbfc0af4549fc26ba384c041191dc7"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188098.tsv",
+  "sha256": "1015118d14add6455e65d29b81b0ed890553464276c501ab1dcbdb4150bd2121"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188113.tsv",
+  "sha256": "70b0de8e168dd482584903977db1ef1ef9336e44c78a452e6e558963dfde3312"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188118.tsv",
+  "sha256": "a13b670894938a69d47d3dfc5daa0f4d6a66b9cf6afa047005b1a1d964d35cdb"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188130.tsv",
+  "sha256": "fc0421748953bbd91994213ef45fba2e4d139490a48d37470d3622d0092f0afb"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188132.tsv",
+  "sha256": "9cb50fbc47e5e3d6448c9adece7d7c9b8bdb32a97cb955eb065f8c24cf6257eb"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188134.tsv",
+  "sha256": "5e5a2cdf075f0aa2701f77565bce6f8f6e7ca843130b071a5570fc9e2b9ea6d6"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188144.tsv",
+  "sha256": "df9b195949dc4c0057dbc2e9132e28163843740e60a19886275ee42d769c8faa"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188161.tsv",
+  "sha256": "60b40abddeb7df0dcc0d83f56b9ab7c5c8978169bad6f954321accc795a33446"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188162.tsv",
+  "sha256": "cb305d3670b8072c5d5852885d5930d416873b7d681b955ce0dd11f8ce5a44c3"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188163.tsv",
+  "sha256": "97018fc89764043d13a60714aced7dc38d3796a4ace795c0373ab932628b03dd"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188164.tsv",
+  "sha256": "e94b69b178cdce0671d34e62ca690dde6adeabbb0aea28c3f9b61b95d49c0f9d"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188168.tsv",
+  "sha256": "f06b9d225800fa067f2f24668e99451ea3051161e874d6b16c0d2b8dc0e7d611"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188170.tsv",
+  "sha256": "171cc03c5a0c5618b4d2f88a5294188f91d6413e49e7f7d1dbd782e2b9159481"
+ },
+ {
+  "path": "receipts/geuvadis/res/ERR188191.tsv",
+  "sha256": "a0a09a17c054ae7614d6539d7b69d3dba35129151c25f1e17f9f444f77b169aa"
  },
  {
   "path": "receipts/gnomad-frequencies.txt",
