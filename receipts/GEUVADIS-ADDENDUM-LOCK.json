@@ -24,8 +24,15 @@
     "donor_unit": "All runs of one donor (sample accession) are summed. The donor is the unit of the heterozygote gate."
   },
   "expression_gate": {
-    "rule": "SRL median RPKM across the GEUVADIS donors in the published gene quantification (E-GEUV-1, GD462.GeneQuantRPKM) must be at least 1. Read before counting.",
+    "rule": "Read-level check on the same reads, fixed before counting (see amendment_1): the median across the GEUVADIS donors of exon2_reads (reads matching the SRL exon-2 anchors in receipts/netcup/anchors2.txt, in the first 15,000,000 read-1 records of each run) must be at least 10. The median is taken over the counted runs, one value per donor.",
     "if_failed": "NOT TESTABLE. Reported with the measured median. No verdict."
+  },
+  "amendment_1": {
+    "date": "2026-12-20, before any GEUVADIS read was counted",
+    "replaces": "expression_gate.rule as first locked: SRL median RPKM at least 1 in the published GD462.GeneQuantRPKM table (E-GEUV-1).",
+    "reason": "The GD462 RPKM table could not be retrieved from ENA, ArrayExpress or BioStudies. E-GEUV-1 publishes processed BAMs and an eQTL file, not that table (BioStudies study file list). The gate's purpose is unchanged: is SRL transcribed in these cells. The read-level exon-2 count answers it from the same reads, so no outside file is needed.",
+    "threshold_basis": "Set before counting. An expressed gene gives hundreds of exon reads per 15,000,000; a threshold of 10 per donor is a low bar that a silent gene fails.",
+    "genotype_check": "Donor genotypes were read from Ensembl variation (1000 Genomes Phase 3) before counting: 464 donors, 205 heterozygous, 100 hom five-C, 142 hom four-C, 17 with no 1000 Genomes record (receipts/geuvadis-donor-genotypes.tsv)."
   },
   "test": {
     "estimand": "reference-allele (five-C) share of tract-spanning reads, pooled over heterozygous donors",

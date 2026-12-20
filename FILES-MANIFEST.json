@@ -9,7 +9,7 @@
  },
  {
   "path": "README.md",
-  "sha256": "a3215284fcfc0e532507e65858d41101962240c923111470b36d53fa570b6c79"
+  "sha256": "44c6a0ab6069d3ec95d2cd68f84baa51fb2565c59fa79ee63acf88eb2f1b97ee"
  },
  {
   "path": "code/analyze_allele_balance.py",
@@ -45,11 +45,11 @@
  },
  {
   "path": "receipts/GEUVADIS-ADDENDUM-LOCK.json",
-  "sha256": "9d2b63c41500e6952a7cfdd236ff6929552bf9ecb66fde3764b6cda7635a6cb8"
+  "sha256": "7e5414047f9a02e9f847e36e1f35013ab7b29a47e7f27debf76bd11266627de0"
  },
  {
   "path": "receipts/GEUVADIS-ADDENDUM-LOCK.sha256",
-  "sha256": "818605eaa4f185720dec4b60ffe34d3e07db0d6fd27329c3bb856e27de745f56"
+  "sha256": "99af2177f0bddcd5d0e1017c2f7bdb46e989f38af4f89fccb2a44fbcee88846e"
  },
  {
   "path": "receipts/QUESTION-LOCK.json",
@@ -140,6 +140,18 @@
   "sha256": "244576526b8b25239984f83885c3d58446f432957b3d3786fd7445572da4a42f"
  },
  {
+  "path": "receipts/geuvadis-donor-genotypes.tsv",
+  "sha256": "fbc1a0ef33714c67edc9744957db48f988deccd190ad946a20ea00c109f1763e"
+ },
+ {
+  "path": "receipts/geuvadis/geuvadis-run-list-with-urls.list",
+  "sha256": "96d52eadd276915bf7e485b43b2d2556f9fb77728629ea53c9e6b9c2a34b2704"
+ },
+ {
+  "path": "receipts/geuvadis/one.sh",
+  "sha256": "3e4ce3e58243b877a5c57f248ba95549e37ebdf86bd5178d512ad1d16a123d23"
+ },
+ {
   "path": "receipts/gnomad-frequencies.txt",
   "sha256": "1f59bdfb10702cb704266e9eaddf02daf4c94f7f8d2e74ddfeec5c348aafe08b"
  },
@@ -169,7 +181,7 @@
  },
  {
   "path": "receipts/netcup/one5.sh",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  "sha256": "857ee008899b7e1f2e660ea8f459f0885353caa836492511b0b60c54a668603a"
  },
  {
   "path": "receipts/netcup/redo.tsv",
@@ -185,11 +197,11 @@
  },
  {
   "path": "receipts/netcup/redo6.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  "sha256": "1fd942876e1e7bf09ccb55bb91a2e353ab780c1377060b036e34a3ea60252252"
  },
  {
   "path": "receipts/netcup/redo6.sh",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  "sha256": "a9239b0b6c3e608ebfd4c546781a774d395d0c5f67f75bf7bc0debe1acb387e4"
  },
  {
   "path": "receipts/netcup/res-truncated-LIST/truncated-runs.txt",

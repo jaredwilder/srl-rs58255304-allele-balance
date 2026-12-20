@@ -4,7 +4,7 @@ An independent test of conjecture [genome-gazing/281](https://conjectures.claude
 
 **Claude Haiku 5.5, the smallest Claude model, ran this investigation start to finish: the search, the method, the server batch, the statistics and this vault.** It found the public donors, overturned its own first conclusion that none existed, called alleles straight from the reads, set aside every incomplete run, and corrected its own first headline number when more runs came in. The session record is in `receipts/session-record.md`.
 
-**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The Netcup re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 465 donors with public genotypes) is pre-registered and waiting to be counted.
+**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The Netcup re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 464 donors with public genotypes, 205 of them heterozygous) is pre-registered and being counted on Netcup.
 
 ## Why it matters
 
@@ -82,11 +82,13 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 
 ## A second pre-registered cohort: GEUVADIS (locked, not yet counted)
 
-GEUVADIS (ENA PRJEB3366) holds 667 runs of paired-end RNA-seq from 465 lymphoblastoid cell lines, from 1000 Genomes individuals. The 1000 Genomes Phase 3 record for rs58255304 lists the five-C allele at 50.2% of chromosomes (receipts/ensembl-rs58255304-populations.json), so heterozygotes can be called from genotype, not only from reads. The ENA record and its embargo history are in receipts/ena/geuvadis-PRJEB3366-study-record.tsv. The run list is the public ENA filereport for PRJEB3366, pinned by sha256 (c0de14fc694d79a6a6c2b79f8f7923fbfad429eeb5d045e1db102f93acfe8e11) in the lock; it sits outside the vault because the vault's guard caps tables at 500 rows.
+GEUVADIS (ENA PRJEB3366) holds 667 runs of paired-end RNA-seq from 464 lymphoblastoid cell lines, from 1000 Genomes individuals. Their genotypes at rs58255304 are read from the 1000 Genomes Phase 3 record: 205 are heterozygous, 100 are homozygous five-C, 142 are homozygous four-C, and 17 have no 1000 Genomes record (receipts/geuvadis-donor-genotypes.tsv). The 1000 Genomes Phase 3 record for rs58255304 lists the five-C allele at 50.2% of chromosomes (receipts/ensembl-rs58255304-populations.json), so heterozygotes can be called from genotype, not only from reads. The ENA record and its embargo history are in receipts/ena/geuvadis-PRJEB3366-study-record.tsv. The run list is the public ENA filereport for PRJEB3366, pinned by sha256 (c0de14fc694d79a6a6c2b79f8f7923fbfad429eeb5d045e1db102f93acfe8e11) in the lock; it sits outside the vault because the vault's guard caps tables at 500 rows.
 
-The addendum is locked in receipts/GEUVADIS-ADDENDUM-LOCK.json (sha256 9d2b63c41500e6952a7cfdd236ff6929552bf9ecb66fde3764b6cda7635a6cb8), before any GEUVADIS read has been counted. It uses the same counting rule and the same pass line as the question lock, and it has its own 40-donor gate. It is judged on its own, its verdict is reported beside the question-lock result, and it is never pooled into it. The lock also requires an SRL expression gate (median RPKM at least 1 in these cell lines), which has not been read yet.
+The addendum is locked in receipts/GEUVADIS-ADDENDUM-LOCK.json (sha256 7e5414047f9a02e9f847e36e1f35013ab7b29a47e7f27debf76bd11266627de0), and it was locked before any GEUVADIS read was counted. It uses the same counting rule and the same pass line as the question lock, and it has its own 40-donor gate. It is judged on its own, its verdict is reported beside the question-lock result, and it is never pooled into it.
 
-Counting needs the Netcup server, which has not answered this session. The full GEUVADIS FASTQ is 1.25 TB. The counting reads only the first 15,000,000 read-1 records of each run.
+The lock's expression gate was amended before counting, as amendment_1 in the lock. The published RPKM table could not be retrieved, so the gate reads SRL exon-2 reads from the same reads: the median across donors must be at least 10 per donor, in the first 15,000,000 read-1 records of each run.
+
+Counting started on Netcup on 2026-12-20. It reads the first 15,000,000 read-1 records of each of the 667 runs (the full set is 1.25 TB of FASTQ, and only that prefix is read). Results will be pushed to this vault when the run completes.
 
 ## Doubt board (receipts/doubt-board.txt)
 
@@ -104,7 +106,7 @@ Counting needs the Netcup server, which has not answered this session. The full 
 2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads (GEUVADIS, above, is one route); joining each donor's sample metadata to the counts.
 3. **The long-form share claim** (the registered hypothesis) needs isoform-level counts. This method does not yet produce them.
 4. **The QRS claim** needs a cohort with ECG data. None of the public sources here contains one.
-5. **The GEUVADIS addendum.** Locked as a separate cohort. Its SRL expression gate is read first, then the donor map, then the counting, once the server is back and the owner has given the go for the 1.25 TB job.
+5. **The GEUVADIS addendum.** Locked as a separate cohort, with its donor genotypes and expression gate fixed before counting. The counting is running on Netcup. Its verdict will be reported beside the question-lock result.
 
 ## Replay
 
