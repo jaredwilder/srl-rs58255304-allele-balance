@@ -1,0 +1,27 @@
+DONOR TABLE: 72 donors -> receipts/donor-table.tsv
+
+Calls across all donors:
+  het             3
+  hom_alt_4C      35
+  hom_ref_5C      6
+  low_reads       13
+  no_tract_reads  15
+
+Study heterogeneity (five-C vs four-C, read level):
+  SRP602591  five-C 8 of 446
+  SRP526608  five-C 27 of 108
+  SRP439857  five-C 30 of 168
+  SRP614107  five-C 1 of 55
+chi-square, 4 studies, df=3: 85.72, p = 1.82e-18
+
+Leave-one-donor range of the five-C share, within each study:
+  SRP602591  all donors 1.8%   leave-one-out min 1.1%  max 2.0%
+  SRP526608  all donors 25.0%   leave-one-out min 22.9%  max 30.7%
+  SRP439857  all donors 17.9%   leave-one-out min 13.8%  max 27.0%
+  SRP614107  all donors 1.8%   leave-one-out min 0.0%  max 4.5%
+
+Within-study spread (donors with at least one spanning read):
+  SRP602591  donors 27  median donor five-C share 0.0%  donors with any five-C read 5
+  SRP526608  donors 19  median donor five-C share 100.0%  donors with any five-C read 16
+  SRP439857  donors 8  median donor five-C share 22.2%  donors with any five-C read 7
+  SRP614107  donors 3  median donor five-C share 0.0%  donors with any five-C read 1

@@ -9,7 +9,7 @@
  },
  {
   "path": "README.md",
-  "sha256": "c9b2401cb4f4568596d3e600978102798439b46b4737c944e2157ae92aabc095"
+  "sha256": "d56c15a7061e238c7fb2db6db61bbd07aeb40d36105fd9273793709e57895c0e"
  },
  {
   "path": "code/analyze_allele_balance.py",
@@ -22,6 +22,14 @@
  {
   "path": "code/het_count.py",
   "sha256": "0bef171337897daef031fb9dab415a6c0beb61e30b6073da2b8abdbb0be42cbf"
+ },
+ {
+  "path": "code/heterogeneity_and_donors.py",
+  "sha256": "a0725bb00aa14a404f46ad20a043c64ca306d37137ebc466d620542716db99a2"
+ },
+ {
+  "path": "code/replay_all.py",
+  "sha256": "7ac7fd81000da11f4612b18f8afb003506347de598cd80558288a4a925f247b3"
  },
  {
   "path": "code/run_audit.py",
@@ -68,6 +76,10 @@
   "sha256": "cbb510a7042939e56f260ce16916c2babf4191304bae32c63a24c54c32c0bf3d"
  },
  {
+  "path": "receipts/donor-table.tsv",
+  "sha256": "6338b2847ae59a1573d1c113b90c52d7a6d8c85e0b828b1936638caa50fad49a"
+ },
+ {
   "path": "receipts/doubt-board.txt",
   "sha256": "a10096164d75697eecaf093136f9eb32f6a4fc48900abfde86cde0055b68dc16"
  },
@@ -108,6 +120,10 @@
   "sha256": "10e4bc82b0b2b71fb532e69d24cb8ca8901480d2b9385589663804b0b7e5e131"
  },
  {
+  "path": "receipts/ena/geuvadis-PRJEB3366-study-record.tsv",
+  "sha256": "fbea88c320c0ea5901087e031990de54af3872a4ffcf8d6bc7a5a39b5ab76bf6"
+ },
+ {
   "path": "receipts/ensembl-rs58255304-populations.json",
   "sha256": "afe35e08fd8c843b079b174d5fcdf52e6218ffad367daef38f31331b187f714a"
  },
@@ -122,6 +138,10 @@
  {
   "path": "receipts/het-count-current.txt",
   "sha256": "463e08074a6ff147fa18e96d2fa8e651db506a177f01725d701f5fc37dbdec16"
+ },
+ {
+  "path": "receipts/heterogeneity-and-donors.txt",
+  "sha256": "3015788998ab085319e2d93d4372841272bca7566b3e4e00bd2dec72db4b8fa5"
  },
  {
   "path": "receipts/netcup/anchors2.txt",

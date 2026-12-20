@@ -1,6 +1,6 @@
-# SRL rs58255304 in public donor RNA-seq: the reads disagree with the population frequency, and the disagreement differs by study
+# SRL rs58255304 in public donor RNA-seq: the reads disagree with the population frequency, and the disagreement is donor-level and differs by study
 
-**Status at this snapshot.** The Netcup batch is still running. 75 of 190 runs have been read to full depth. The 115 short streams are being re-run. The pre-registered heterozygote test is open: 3 of 72 donors are heterozygous so far, and the gate is 40. This vault makes no claim that conjecture genome-gazing/281 is true or false (conjectures.claude.com/genome-gazing/281).
+**Status at this snapshot.** 75 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). A Netcup re-run of the other 115 is in progress; it will refresh every number here when it finishes. The pre-registered heterozygote test is open: 3 of 72 donors are heterozygous so far, and the gate is 40. This vault makes no claim that conjecture genome-gazing/281 is true or false (conjectures.claude.com/genome-gazing/281).
 
 ## The finding
 
@@ -14,11 +14,11 @@ This is a result about how these public RNA reads sample the two alleles at this
 
 ## Superseded numbers
 
-The first version of this vault reported 1.8% (4 of 224 spanning reads, 18 donors, p = 1.5 x 10^-68). That was the first 18 full-depth runs. The batch has since read 75, and the numbers above replace it. Zero heterozygous donors among 18 is now 3 among 72. The earlier note that the left-anchor count had not run at full depth is also superseded: it has now run, and it is reported below. The earlier copies are kept in the record (receipts/netcup/superseded-copies/).
+The first version of this vault reported 1.8% (4 of 224 spanning reads, 18 donors, p = 1.5 x 10^-68). That was the first 18 full-depth runs. The batch has since read 75, and the numbers above replace it. Zero heterozygous donors among 18 is now 3 among 72. The earlier note that the left-anchor count had not run at full depth is also superseded: it has run, and it is reported below. Earlier copies of changed result files are kept in receipts/netcup/superseded-copies/.
 
 ## The split by study
 
-The depletion appears in every study, but its size does not. Each row counts the right-flank reads (the counting rule the test uses). The left-anchor column counts the same reads from the other flank, with no right flank required.
+The five-C share is not the same in every study. Each row counts the right-flank reads, which is the counting rule the test uses. The left-anchor column counts the same reads from the other flank, with no right flank required.
 
 | Study | Platform | Runs | Donors | Five-C share, right flank | 95% CI | Five-C share, left anchor |
 |---|---|---|---|---|---|---|
@@ -30,24 +30,30 @@ The depletion appears in every study, but its size does not. Each row counts the
 
 (receipts/study-breakdown.txt, code/study_breakdown.py)
 
-What the split shows:
+What the split shows, with the receipt for each:
 
-1. **The right-flank requirement is not the cause.** Within every study, the left-anchor count agrees with the right-flank count. A counting rule that drops reads would not produce that agreement at the same level in each study.
-2. **The split between studies is real in these reads.** The study intervals do not overlap. The two NovaSeq 6000 studies with cDNA libraries differ about fourteen-fold (1.8% and 25.0%), so platform does not explain it.
-3. **Donor-level calls follow the same pattern.** Of the 57 donors with spanning reads, 35 have at least three four-C reads and fewer than three five-C reads, 6 have the reverse, and 3 have at least three of each (receipts/het-count-current.txt).
+1. **The right-flank requirement is not the cause.** Within every study, the left-anchor count agrees with the right-flank count to within about two points, and the split between studies appears in both.
+2. **The differences between studies are not chance.** Chi-square across the four studies: 85.7 on 3 degrees of freedom, p = 1.8 x 10^-18 (receipts/heterogeneity-and-donors.txt).
+3. **Platform does not explain it.** The two NovaSeq 6000 studies with cDNA libraries (SRP602591 and SRP526608) differ about fourteen-fold.
+4. **No single donor drives a study's share.** Removing any one donor leaves the study ranges separated: SRP526608 stays between 22.9% and 30.7% against SRP602591's 1.8%, and SRP602591 stays between 1.1% and 2.0%. The leave-one-donor ranges are in receipts/heterogeneity-and-donors.txt.
+5. **The pattern is donor-level, not only pooled.** In SRP526608, 16 of 19 donors with reads carry at least one five-C read, and the median donor is 100% five-C. In SRP602591, the median donor is 0% five-C, and 5 of 27 donors carry any five-C read (receipts/heterogeneity-and-donors.txt). The donor table is receipts/donor-table.tsv, one row per donor.
+
+## Donor calls
+
+Of the 72 donors, the calls are: 3 heterozygous (at least 3 four-C and at least 3 five-C reads), 35 with at least three four-C reads and fewer than three five-C reads, 6 with the reverse, 13 with low reads, and 15 with no spanning reads (receipts/het-count-current.txt, receipts/donor-table.tsv).
 
 ## What could explain the discordance (open, with the check that would settle each)
 
-1. **A counting artefact that the two flank counts share.** Both counts use the same exact matching of reads. Settled by counting by alignment, which this batch does not do.
-2. **Allele-specific RNA abundance.** If one allele is expressed or decayed more than the other (for example through nonsense-mediated decay of a transcript the frameshift affects), RNA read shares would move away from DNA allele frequencies. That is the biology the conjecture concerns, so it cannot be ruled in or out from these reads. Settled by a donor's DNA genotype alongside their RNA reads.
-3. **Donor, tissue or batch composition.** The study split is one sign of this. Settled by per-donor shares within each study, which this vault does not yet report.
+1. **A counting artefact that both flank counts share.** Both counts use the same exact matching of reads. Settled by counting by alignment, which this batch does not do.
+2. **Allele-specific RNA abundance.** If one allele is expressed or decayed more than the other, for example through nonsense-mediated decay of a transcript the frameshift affects, RNA read shares would move away from DNA allele frequencies. That is the biology the conjecture concerns, so this cannot be ruled in or out from these reads. Settled by a donor's DNA genotype alongside their RNA reads.
+3. **Donor or library composition by study.** The study split and the donor-level pattern (fact 5 above) are consistent with this. Settled by the donors' own sample metadata and library protocols, which this vault has not yet joined to the counts.
 4. **Annotation or copy structure at the locus.** Not checked here.
 
 ## The pre-registered test (still open)
 
 Among public donors heterozygous at rs58255304, the reference-allele share of tract-spanning reads is below 0.5 by at least 0.1, with at least 40 heterozygous donors (receipts/QUESTION-LOCK.json). The test counts only the first 15,000,000 reads of each run, so a run that stopped short is never counted (fact 6).
 
-- Heterozygous donors so far: **3 of 72** (receipts/het-count-current.txt). Each has at least 3 four-C and 3 five-C reads.
+- Heterozygous donors so far: **3 of 72** (receipts/het-count-current.txt).
 - Donors with enough allele reads for the test's own calculation: 3 of the 40 needed (receipts/allele-balance-test.txt).
 - No verdict. The gate is not met.
 
@@ -58,15 +64,16 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 3. **Genotype cannot come from these studies.** The alleles have to be called from the reads themselves. (receipts/doubt-board.txt, DOUBT 2)
 4. **The population frequency.** gnomAD exomes, via Ensembl: five C at 54.3% overall, 51.5% non-Finnish European, 25.8% African, 72.5% East Asian. (receipts/gnomad-frequencies.txt, receipts/ensembl-rs58255304-populations.json)
 5. **The counting method.** A read counts when it contains the 20-mer to the left and the 12-mer to the right of the C-tract, in either orientation. The run length between them is recorded. Each run is read to its first 15,000,000 reads, a limit adopted to fit the download window. (receipts/netcup/count3.py, receipts/netcup/anchors2.txt)
-6. **Stream audit: every run accounted for.** Each run's counted reads are compared with its ENA read count (receipts/ena/filereport-*.tsv). 75 runs reached the cap. 115 stopped early: 37 returned no reads, and the rest between about 0.1 million and 13 million. Their ENA read counts have a median of 53 million, so they were cut short, not small. They are not counted anywhere. (receipts/stream-audit.tsv, receipts/stream-audit-summary.txt, code/stream_audit.py)
-7. **Scripts count full-depth runs only.** Until this update, the heterozygote and allele-balance scripts did not filter by read count. The filter is now in both, and every result receipt in this folder was produced after the fix.
+6. **Stream audit: every run accounted for.** Each run's counted reads are compared with its ENA read count (receipts/ena/filereport-*.tsv). 75 runs reached the cap. 115 stopped early: 37 returned no reads, and the rest returned between about 90,000 and 13 million. Their ENA read counts have a median of 53 million, so they were cut short, not small. They are not counted anywhere. (receipts/stream-audit.tsv, receipts/stream-audit-summary.txt, code/stream_audit.py)
+7. **Scripts count full-depth runs only.** Until the previous update, the heterozygote and allele-balance scripts did not filter by read count. The filter is now in both, and every result receipt in this folder was produced after the fix.
 8. **The evaluator needs one row per donor.** Summary statistics (eQTL tables) cannot be the case table, so that route is closed. (receipts/evaluator-input-rules.txt)
-9. **Candidate donor cohorts were checked and mostly rejected.** A dbGaP-derived adult heart cohort (PRJNA1014560, 49 heart runs) has no FASTQ in ENA and is controlled-access, so it is not used. Fetal, replicate-based and small cohorts are not used either. The full list and reasons are in receipts/candidate-cohorts-checked.tsv.
+9. **Candidate donor cohorts were checked.** A dbGaP-derived adult heart cohort (PRJNA1014560, 49 heart runs) has no FASTQ in ENA and is controlled-access, so it is not used. Fetal, replicate-based and small cohorts are not used either. The full list and reasons are in receipts/candidate-cohorts-checked.tsv.
 10. **The OracleHope state.** Question ask_a7960482ebb3 is proposed, with an installed patient contract and hypothesis hyp_b9b765f74e1f, which is waiting for a cohort. The registered hypothesis measures long-form share by genotype group, which these read counts do not measure. (receipts/oraclehope-server-state.txt)
+11. **The receipts replay.** `code/replay_all.py` reruns every printed receipt from the frozen inputs. 7 of 7 match (see Replay below).
 
 ## A public lead not yet used
 
-**GEUVADIS (ENA PRJEB3366).** 465 lymphoblastoid cell lines with RNA-seq, from 1000 Genomes individuals, whose genotypes are public. A cohort like this gives genotypes directly, so the heterozygote question would not depend on read-level calling. It is a different cohort from the one the lock names, so using it means amending the pre-registration. It is not used in this vault. Two checks come first: the study description carries an embargo note that has not been read in full, and rs58255304 has not been checked in the 1000 Genomes genotypes.
+**GEUVADIS (ENA PRJEB3366).** 465 lymphoblastoid cell lines with RNA-seq, from 1000 Genomes individuals whose genotypes are public. The ENA record lists the first public date as 2012-11-06, and its description says the embargo ran until the investigators' first publication in early 2013 (receipts/ena/geuvadis-PRJEB3366-study-record.tsv). A cohort like this gives genotypes directly, so the heterozygote question would not depend on read-level calling. It is a different cohort from the one the lock names, so using it means amending the pre-registration. It is not used in this vault. Two checks come first: rs58255304 has not yet been checked in the 1000 Genomes genotypes, and SRL expression in lymphoblastoid cells has not been checked.
 
 ## Doubt board (receipts/doubt-board.txt)
 
@@ -74,13 +81,14 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 - DOUBT 2, the cited studies carry genotypes: true (fact 3).
 - DOUBT 3, allele balance in heterozygotes can test the claim with at least 40 heterozygous donors: running. Current count is 3.
 - DOUBT 4, the earlier data-wall claim was a search failure: true (fact 2).
-- DOUBT 5, the discordance is a counting artefact of the right-flank rule: smashed for that rule. The left-anchor count agrees in every study (fact 1 of the split). Alignment-based counting is not yet run.
+- DOUBT 5, the discordance is a counting artefact of the right-flank rule: smashed for that rule. The left-anchor count agrees within each study (the split table). Alignment-based counting is not yet run.
 - DOUBT 6, the study split is a platform effect: smashed. Two studies on the same platform differ about fourteen-fold.
+- DOUBT 7, one donor or one study drives the pooled result: smashed. Leave-one-donor ranges stay separated (fact 4 of the split), and the chi-square across studies is p = 1.8 x 10^-18.
 
 ## What is still open
 
-1. **The batch.** 115 short streams are queued for re-run on Netcup, behind a retrying wrapper (receipts/netcup/one2.sh, receipts/netcup/redo3.sh, log in receipts/netcup/redo3.log). The heterozygote count and the test verdict both depend on it.
-2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads (GEUVADIS, above, is one route); per-donor shares within studies.
+1. **The batch.** 115 short streams are being re-run on Netcup, behind a retrying wrapper (receipts/netcup/one2.sh, receipts/netcup/redo3.sh, log in receipts/netcup/redo3.log). The heterozygote count, the study ranges and the test verdict all depend on it.
+2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads (GEUVADIS, above, is one route); joining each donor's sample metadata to the counts.
 3. **The long-form share claim** (the registered hypothesis) needs isoform-level counts. This method does not yet produce them.
 4. **The QRS claim** needs a cohort with ECG data. None of the public sources here contains one.
 
@@ -93,9 +101,11 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 ## Replay
 
 - `receipts/` holds every input and output named above.
+- `code/replay_all.py` reruns every printed receipt from the frozen inputs and reports MATCH or DIFF for each. It restores any file a script writes, so replay never changes the committed receipts. Result at this snapshot: 7 of 7 MATCH.
 - `code/stream_audit.py` gives the per-run accounting (receipts/stream-audit.tsv).
 - `code/discordance_test.py` reproduces the discordance test from `receipts/netcup/res/`.
 - `code/study_breakdown.py` reproduces the per-study split and the donor calls.
+- `code/heterogeneity_and_donors.py` writes the donor table, the chi-square and the leave-one-donor ranges.
 - `code/run_audit.py` reproduces the run audit (one row per run).
 - `code/het_count.py` gives the heterozygote count, and `code/analyze_allele_balance.py` applies the pre-registered test once there are at least 40 heterozygous donors.
 - The batch ran on a Netcup server, which is not part of this vault. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py), the anchors (receipts/netcup/anchors2.txt) and the wrappers above.
