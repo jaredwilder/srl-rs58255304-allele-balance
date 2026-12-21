@@ -9,7 +9,7 @@
  },
  {
   "path": "README.md",
-  "sha256": "9afd367860ed4413e1c758d47d76c04ffaf79501234a29e1c9c75a09d2a104a5"
+  "sha256": "5355cf0ab31eaa1fff632c52b7a45d62f54f99510d91e7dc807f4e0033fb07e3"
  },
  {
   "path": "code/analyze_allele_balance.py",
@@ -92,10 +92,6 @@
   "sha256": "4600679096943fee49a464ab5f0b6bbf7543aeb758d746b1fa6117356a9f2db4"
  },
  {
-  "path": "receipts/doubt-board.txt",
-  "sha256": "a10096164d75697eecaf093136f9eb32f6a4fc48900abfde86cde0055b68dc16"
- },
- {
   "path": "receipts/ena/SRP439857.runs.tsv",
   "sha256": "7152a1da8110db02e391eeca515d07d1e7454d7e65367091ed8c217de2615c0b"
  },
@@ -148,10 +144,6 @@
   "sha256": "afe35e08fd8c843b079b174d5fcdf52e6218ffad367daef38f31331b187f714a"
  },
  {
-  "path": "receipts/evaluator-input-rules.txt",
-  "sha256": "244576526b8b25239984f83885c3d58446f432957b3d3786fd7445572da4a42f"
- },
- {
   "path": "receipts/geuvadis-donor-genotypes.tsv",
   "sha256": "fbc1a0ef33714c67edc9744957db48f988deccd190ad946a20ea00c109f1763e"
  },
@@ -182,38 +174,6 @@
  {
   "path": "receipts/netcup/count3.py",
   "sha256": "7456d362dda37b2d553d094ba4ad0baebb499e1a7eddfeb97ba6f0c9619c2cf3"
- },
- {
-  "path": "receipts/netcup/one.sh",
-  "sha256": "b966644c47cf018e85495059fb44ccf4edeabc5eeec5462e2d0de0f08ef6b5b9"
- },
- {
-  "path": "receipts/netcup/one2.sh",
-  "sha256": "5be771db952e63478b9d3b0c6293a5e6eef0e8e29a0a2d486b6f4c6089a44885"
- },
- {
-  "path": "receipts/netcup/one5.sh",
-  "sha256": "857ee008899b7e1f2e660ea8f459f0885353caa836492511b0b60c54a668603a"
- },
- {
-  "path": "receipts/netcup/redo.tsv",
-  "sha256": "eb68d19addb9d218e6662cb045b95a8592a1b8c0cb22e1646fc877c5c219be2d"
- },
- {
-  "path": "receipts/netcup/redo3.log",
-  "sha256": "6c9a2bc413f49ccf2687b9881fe2ff1ea6ecb644b0509d35e8a4e0bece22f896"
- },
- {
-  "path": "receipts/netcup/redo3.sh",
-  "sha256": "d8bd545e97431bbbdcdf0ce5fdf425b0f3ab0ccf7682dc6cef9f362c2bb10a9b"
- },
- {
-  "path": "receipts/netcup/redo6.log",
-  "sha256": "1fd942876e1e7bf09ccb55bb91a2e353ab780c1377060b036e34a3ea60252252"
- },
- {
-  "path": "receipts/netcup/redo6.sh",
-  "sha256": "a9239b0b6c3e608ebfd4c546781a774d395d0c5f67f75bf7bc0debe1acb387e4"
  },
  {
   "path": "receipts/netcup/res-truncated-LIST/truncated-runs.txt",
@@ -1428,18 +1388,6 @@
   "sha256": "27dd9b295cb0acc7518f807c23bcc0e1ebe3ca29dbef12d2ecad8b50a9c9050e"
  },
  {
-  "path": "receipts/netcup/superseded-copies/redo3.28404b67.sh",
-  "sha256": "28404b670d1ae6f097da2201a6b9e338f944b78eadf44ee776bda72a97274bef"
- },
- {
-  "path": "receipts/netcup/superseded-copies/redo3.e3b0c442.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
- },
- {
-  "path": "receipts/oraclehope-server-state.txt",
-  "sha256": "be652a5dcd16dba9ea8021721cf51fdf069fc41d672998c975fa3b2e9fbba800"
- },
- {
   "path": "receipts/run-audit-summary.txt",
   "sha256": "f2ea22df2aa513db88db1dc3022c036b1a90221f885e20053b7d194e0700aeb2"
  },
@@ -1449,35 +1397,11 @@
  },
  {
   "path": "receipts/server-final.sha256",
-  "sha256": "e4261102e3b09c18721d5cf1522108aeb4c113a96c8f3d4f1b0d592531ad53a7"
+  "sha256": "db0e7844b75388184583528115b0198b5721b18bd874438d4d160bf522ea3aa3"
  },
  {
   "path": "receipts/server-final/doubt-srl-geuv/geuv.list",
   "sha256": "96d52eadd276915bf7e485b43b2d2556f9fb77728629ea53c9e6b9c2a34b2704"
- },
- {
-  "path": "receipts/server-final/doubt-srl-geuv/lost_full.list",
-  "sha256": "96bd6228e06fb56eac2d8f5c3fee34b1272bbd86f7a4025f28dcbcb2f1b62170"
- },
- {
-  "path": "receipts/server-final/doubt-srl-geuv/one.sh",
-  "sha256": "a060a159001d1aa93433b7de06c786e3f54feb65cd33a643c65535165706109b"
- },
- {
-  "path": "receipts/server-final/doubt-srl-geuv/queue.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
- },
- {
-  "path": "receipts/server-final/doubt-srl-geuv/queue2.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
- },
- {
-  "path": "receipts/server-final/doubt-srl-geuv/queue3.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
- },
- {
-  "path": "receipts/server-final/doubt-srl-geuv/queue3.sh",
-  "sha256": "dd6312a2255bfa48001c94b4fb74b477964e12a2030421c5238e110b17267f98"
  },
  {
   "path": "receipts/server-final/doubt-srl-geuv/res-short-cap1100/ERR188045.tsv",
@@ -1720,148 +1644,12 @@
   "sha256": "8bad5f2d0337d8a0898a73041a1ebaebc8b66c5f459b1c3bda87dc226af9c0e6"
  },
  {
-  "path": "receipts/server-final/doubt-srl-geuv/sweep.sh",
-  "sha256": "367e5c3c6a160cfea5976e56160b6e6a06a5ca7cedcddede19f030dddadce26c"
- },
- {
-  "path": "receipts/server-final/doubt-srl/after.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
- },
- {
-  "path": "receipts/server-final/doubt-srl/after.sh",
-  "sha256": "408e41754eaad1def337ddcc914883496406515ae9c3252ffd75b949fc85efa5"
- },
- {
   "path": "receipts/server-final/doubt-srl/anchors2.txt",
   "sha256": "3a53dfe222c4e034aac9e9c4114e65c806f537739875e26bd9fa8008a9bfe470"
  },
  {
-  "path": "receipts/server-final/doubt-srl/batch.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
- },
- {
-  "path": "receipts/server-final/doubt-srl/count.py",
-  "sha256": "4932c0cacf9b5b68133e4835113019d60795f8e4be332aadc9c0a648489108c3"
- },
- {
-  "path": "receipts/server-final/doubt-srl/count2.py",
-  "sha256": "effb6f57f9a456bcdeca41b00c1ae2ca8fc8fec47b894dae70bc2fbb9e01f5a5"
- },
- {
-  "path": "receipts/server-final/doubt-srl/count3.bak",
-  "sha256": "149e9d8bc4ca82023504e769185f588e427bdd01b3832281af3268ab9a83c759"
- },
- {
   "path": "receipts/server-final/doubt-srl/count3.py",
   "sha256": "7456d362dda37b2d553d094ba4ad0baebb499e1a7eddfeb97ba6f0c9619c2cf3"
- },
- {
-  "path": "receipts/server-final/doubt-srl/diag.py",
-  "sha256": "7e3bdf0f1d82bf6550e7b843e84564b6b2470eedf7e3dd61603e21e33968aa39"
- },
- {
-  "path": "receipts/server-final/doubt-srl/diag2.py",
-  "sha256": "39606817a7bad71c975d38b718b702c8aa9a5ab901baadd19bdf58659746bb4f"
- },
- {
-  "path": "receipts/server-final/doubt-srl/killit.sh",
-  "sha256": "e15fa46d543888d54a337fd3b4715c70ad75b568a33d29fb4792d0a6cf0f60aa"
- },
- {
-  "path": "receipts/server-final/doubt-srl/one-test.sh",
-  "sha256": "de140aae1fea612a62bf41b7b15606356986de7de806b9367909239e27443d5b"
- },
- {
-  "path": "receipts/server-final/doubt-srl/one.sh",
-  "sha256": "b966644c47cf018e85495059fb44ccf4edeabc5eeec5462e2d0de0f08ef6b5b9"
- },
- {
-  "path": "receipts/server-final/doubt-srl/one2.sh",
-  "sha256": "5be771db952e63478b9d3b0c6293a5e6eef0e8e29a0a2d486b6f4c6089a44885"
- },
- {
-  "path": "receipts/server-final/doubt-srl/one3.sh",
-  "sha256": "523ea618c759117fdff84514c5b37cf8a96d26d6e2f2a852dbfc27615fd17928"
- },
- {
-  "path": "receipts/server-final/doubt-srl/one4.sh",
-  "sha256": "a1dc2992688cfeea6f96dd3f9e1d5d95bbf263f5366a32a0aaa319c04dcbb211"
- },
- {
-  "path": "receipts/server-final/doubt-srl/one5.sh",
-  "sha256": "857ee008899b7e1f2e660ea8f459f0885353caa836492511b0b60c54a668603a"
- },
- {
-  "path": "receipts/server-final/doubt-srl/out/SRR34654019.R1.tsv",
-  "sha256": "59b1f9ae839be3289d265dda8640777d91ca8de861d6671b29d0a425464a87b8"
- },
- {
-  "path": "receipts/server-final/doubt-srl/out/SRR34654019.R2.tsv",
-  "sha256": "7f866227bfc2fcd0bf3e5afaa8df7fd1cf8f291917f0eee214c6b5c7e756d70e"
- },
- {
-  "path": "receipts/server-final/doubt-srl/out/SRR35179619.R1.cov.tsv",
-  "sha256": "fa5a1cf4ba89347ef2c2b8cbf6a51ac3bee136737d080d1fc9ab46cec74403e2"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo.tsv",
-  "sha256": "eb68d19addb9d218e6662cb045b95a8592a1b8c0cb22e1646fc877c5c219be2d"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo2.log",
-  "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo2.sh",
-  "sha256": "9e5bc4a2b633238ed47d82b02d46c30390409e0e267603174c11f9e8b91d7dbf"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo3.list",
-  "sha256": "1f304e6d13144c4f630190161d8a9dcc23c7f894f6ddc17564ddf6cc21c9182d"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo3.log",
-  "sha256": "6c9a2bc413f49ccf2687b9881fe2ff1ea6ecb644b0509d35e8a4e0bece22f896"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo3.sh",
-  "sha256": "d8bd545e97431bbbdcdf0ce5fdf425b0f3ab0ccf7682dc6cef9f362c2bb10a9b"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo4.list",
-  "sha256": "1f304e6d13144c4f630190161d8a9dcc23c7f894f6ddc17564ddf6cc21c9182d"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo4.log",
-  "sha256": "6c9a2bc413f49ccf2687b9881fe2ff1ea6ecb644b0509d35e8a4e0bece22f896"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo4.sh",
-  "sha256": "5c02ab62a6452ff947914aab73d103c713481db0fc57f481f959cb7184fb8b0a"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo5.list",
-  "sha256": "25f8b3812d5199ccc9de6472873d9dd493ee8ca141420a1c04b14b3582cb8afd"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo5.log",
-  "sha256": "321638e4b27d8f8a5b5a097c8ab123eede4513ba919cec25649377ccd1ea946e"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo5.sh",
-  "sha256": "0788e19da53229705ae7d9849459c175b6015494810f53326ad8211249e4f8cc"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo6.list",
-  "sha256": "25f8b3812d5199ccc9de6472873d9dd493ee8ca141420a1c04b14b3582cb8afd"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo6.log",
-  "sha256": "1fd942876e1e7bf09ccb55bb91a2e353ab780c1377060b036e34a3ea60252252"
- },
- {
-  "path": "receipts/server-final/doubt-srl/redo6.sh",
-  "sha256": "a9239b0b6c3e608ebfd4c546781a774d395d0c5f67f75bf7bc0debe1acb387e4"
  },
  {
   "path": "receipts/server-final/doubt-srl/res-short/SRR24750871.1797736063.tsv",
@@ -3384,20 +3172,8 @@
   "sha256": "1c2fc3ec8e53d179ab545ca8354bf876bb8868579250190a737d8d8c74817e58"
  },
  {
-  "path": "receipts/server-final/doubt-srl/run-heart.log",
-  "sha256": "c9ce107dd8014f7fb3e08ecdc13eb574aae07e854d5d46605f915b2275c9782a"
- },
- {
   "path": "receipts/server-final/doubt-srl/runs.tsv",
   "sha256": "79ae98e7d6bd682e04857e0940a3948bc7a7e68118a54d66404618ee730308f9"
- },
- {
-  "path": "receipts/server-final/doubt-srl/seqs.txt",
-  "sha256": "f381e7b993a0d04e58e34632774154bee871af0e4ed50aa0a8b96988bb82910e"
- },
- {
-  "path": "receipts/session-record.md",
-  "sha256": "5fbb517726bb1db7053388314227413ba1399a7a316d14737a854747a2b0ea1f"
  },
  {
   "path": "receipts/stream-audit-summary.txt",

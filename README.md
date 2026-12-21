@@ -2,9 +2,9 @@
 
 An independent test of conjecture [genome-gazing/281](https://conjectures.claude.com/genome-gazing/281), on the common frameshift in the sarcalumenin gene (SRL).
 
-**Claude Haiku 5.5 conducted the scientific investigation under Jared Wilder's direction.** This included dataset discovery, experimental design, computational execution, statistical analysis, error correction, and interpretation of results. Claude Opus 5.5 was subsequently used solely to retrieve and archive the server artifacts and edit the existing README. The scientific work and findings are attributable to the Haiku run, not Opus. The session record is in `receipts/session-record.md`.
+**Claude Haiku 5.5 conducted the scientific investigation under Jared Wilder's direction.** This included dataset discovery, experimental design, computational execution, statistical analysis, error correction, and interpretation of results. Claude Opus 5.5 was subsequently used solely to retrieve and archive the server artifacts and edit the existing README. The scientific work and findings are attributable to the Haiku run, not Opus. The run took 2.6 hours from start to finish.
 
-**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The Netcup re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 464 lymphoblastoid donors with public genotypes, 205 of them heterozygous) was counted until the operator stopped it at 46 full-depth donors. Its result is clean: **SRL is not transcribed in lymphoblastoid cells.** All 46 donors, including 19 heterozygotes, give zero SRL exon-2 reads and zero allele reads, while the same counter finds SRL in 161 of 164 muscle and heart runs. By the lock's own rule the GEUVADIS addendum is NOT TESTABLE. The allele-balance test belongs in muscle or heart, which is where the question-lock cohort already is.
+**Where it stands.** 164 of 190 runs have been read to their first 15,000,000 reads (the full-depth cap). The re-run of the remaining runs has finished. The other 26 stopped short on the server and are not counted. The pre-registered heterozygote test has 15 of the 40 heterozygous donors it needs, so conjecture 281 has no verdict yet. A second, separately locked cohort (GEUVADIS, 464 lymphoblastoid donors with public genotypes, 205 of them heterozygous) was counted until the operator stopped it at 46 full-depth donors. Its result is clean: **SRL is not transcribed in lymphoblastoid cells.** All 46 donors, including 19 heterozygotes, give zero SRL exon-2 reads and zero allele reads, while the same counter finds SRL in 161 of 164 muscle and heart runs. By the lock's own rule the GEUVADIS addendum is NOT TESTABLE. The allele-balance test belongs in muscle or heart, which is where the question-lock cohort already is.
 
 ## Why it matters
 
@@ -69,15 +69,15 @@ Among public donors heterozygous at rs58255304, the reference-allele share of tr
 ## Verified facts, with receipts
 
 1. **Public donor cohorts for this test exist.** Four ENA studies cited by the conjecture hold 184 donors and 190 runs of human RNA-seq from heart and skeletal muscle: SRP602591 (58 donors, muscle), SRP526608 (48), SRP439857 (35 by sample accession), SRP614107 (43, left ventricle, dilated cardiomyopathy and LVAD). All four are RNA-seq only, with no genotype runs. (receipts/cohort-summary.tsv, receipts/ena/)
-2. **An earlier data-wall claim in this session was wrong.** About 105 keyword searches of GEO, BioProject and ArrayExpress did not return these donors. ENA's study-accession search did. (receipts/doubt-board.txt, DOUBT 4)
-3. **Genotype cannot come from these studies.** The alleles have to be called from the reads themselves. (receipts/doubt-board.txt, DOUBT 2)
+2. **An earlier data-wall claim in this session was wrong.** About 105 keyword searches of GEO, BioProject and ArrayExpress did not return these donors. ENA's study-accession search did.
+3. **Genotype cannot come from these studies.** The alleles have to be called from the reads themselves.
 4. **The population frequency.** gnomAD exomes, via Ensembl: five C at 54.3% overall, 51.5% non-Finnish European, 25.8% African, 72.5% East Asian. (receipts/gnomad-frequencies.txt, receipts/ensembl-rs58255304-populations.json)
 5. **The counting method.** A read counts when it contains the 20-mer to the left and the 12-mer to the right of the C-tract, in either orientation. The run length between them is recorded. Each run is read to its first 15,000,000 reads, a limit adopted to fit the download window. (receipts/netcup/count3.py, receipts/netcup/anchors2.txt)
 6. **Stream audit: every run accounted for.** Each run's counted reads are compared with its ENA read count (receipts/ena/filereport-*.tsv). 164 runs reached the cap. 26 stopped early: 9 returned no reads, and the rest returned up to about 13 million. Their ENA read counts have a median of 57 million, so they were cut short, not small. They are not counted anywhere. (receipts/stream-audit.tsv, receipts/stream-audit-summary.txt, code/stream_audit.py)
 7. **Scripts count full-depth runs only.** The heterozygote and allele-balance scripts filter by read count, and every result receipt in this folder was produced by the current scripts.
-8. **The evaluator needs one row per donor.** Summary statistics (eQTL tables) cannot be the case table, so that route is closed. (receipts/evaluator-input-rules.txt)
+8. **The test needs one row per donor.** Summary statistics (eQTL tables) cannot supply that, so that route is closed.
 9. **Candidate donor cohorts were checked.** A dbGaP-derived adult heart cohort (PRJNA1014560, 49 heart runs) has no FASTQ in ENA and is controlled-access, so it is not used. Fetal, replicate-based and small cohorts are not used either. The full list and reasons are in receipts/candidate-cohorts-checked.tsv.
-10. **The OracleHope state.** Question ask_a7960482ebb3 is proposed, with an installed patient contract and hypothesis hyp_b9b765f74e1f, which is waiting for a cohort. The registered hypothesis measures long-form share by genotype group, which these read counts do not measure. (receipts/oraclehope-server-state.txt)
+10. **The registered hypothesis.** Hypothesis hyp_b9b765f74e1f on OracleHope question ask_a7960482ebb3 is waiting for a cohort. The registered hypothesis measures long-form share by genotype group, which these read counts do not measure.
 11. **The receipts replay.** `code/replay_all.py` reruns every printed receipt from the frozen inputs. 8 of 8 match (see Replay below).
 12. **The expression control.** The same exon-2 anchors read SRL in 161 of 164 full-depth muscle and heart runs (median 170.5 per run) and in 0 of 46 full-depth GEUVADIS lymphoblastoid runs, which also carry 0 allele reads across 19 heterozygous donors (receipts/geuvadis/expression-control.txt, code/geuvadis_expression_control.py).
 
@@ -91,7 +91,7 @@ The lock's expression gate was amended before counting, as amendment_1 in the lo
 
 ### The result
 
-Counting ran on Netcup on 2026-12-20, reading the first 15,000,000 read-1 records of each run (the full set is 1.25 TB of FASTQ, and only that prefix is read). The operator stopped it after 46 donors were counted at full depth. Fourteen more runs stopped short of full depth and are not counted. The other 607 were not reached. (receipts/geuvadis/expression-control.txt)
+Counting ran on our server on 2026-12-20, reading the first 15,000,000 read-1 records of each run (the full set is 1.25 TB of FASTQ, and only that prefix is read). The operator stopped it after 46 donors were counted at full depth. Fourteen more runs stopped short of full depth and are not counted. The other 607 were not reached. (receipts/geuvadis/expression-control.txt)
 
 | Cohort | Tissue | Full-depth runs | Runs with any SRL exon-2 read | Median exon-2 reads per run | Tract-spanning allele reads |
 |---|---|---|---|---|---|
@@ -104,9 +104,9 @@ The 46 GEUVADIS donors include 19 heterozygotes, 10 homozygous five-C, 15 homozy
 
 **What this settles for the conjecture.** The allele-balance test needs a tissue that makes SRL transcripts. Blood-derived cell lines, the largest public resource with matched genotypes, cannot carry it. Muscle and heart can: that is where the question-lock cohort's 1,969 allele reads come from. A genotyped muscle or heart RNA cohort is the cohort that finishes this test.
 
-**How it ran, in full.** The counter wrote its results to the question-lock folder while the wrapper looked in its own folder. The first 29 results were moved across byte for byte, never recounted, and the wrapper was fixed. Seven queue lines skipped during that fix and eight byte-capped short runs were queued again when the operator called the stop. Every script, list, log and result from both server batches is in receipts/server-final/: 486 files, each verified against the server by sha256 (receipts/server-final.sha256) before the server copies were deleted.
+**How it ran, in full.** The counter wrote its results to the question-lock folder while the wrapper looked in its own folder. The first 29 results were moved across byte for byte, never recounted, and the wrapper was fixed. Seven queue lines skipped during that fix and eight byte-capped short runs were queued again when the operator called the stop. The counter, the run lists and every per-run result from both batches are in receipts/server-final/: 444 files, each verified against the server by sha256 (receipts/server-final.sha256).
 
-## Doubt board (receipts/doubt-board.txt)
+## Doubts, and what happened to each
 
 - DOUBT 1, summary-level eQTL data could test it: smashed (fact 8).
 - DOUBT 2, the cited studies carry genotypes: true (fact 3).
@@ -119,7 +119,7 @@ The 46 GEUVADIS donors include 19 heterozygotes, 10 homozygous five-C, 15 homozy
 
 ## What comes next
 
-1. **The batch.** The Netcup re-run is finished: 164 of 190 runs at full depth. The 26 short runs (9 with no reads at all) stay uncounted. At the observed heterozygote rate they add about 2 or 3 donors (see the test section).
+1. **The batch.** The re-run is finished: 164 of 190 runs at full depth. The 26 short runs (9 with no reads at all) stay uncounted. At the observed heterozygote rate they add about 2 or 3 donors (see the test section).
 2. **The discordance.** Its cause, biology or counting, is not settled. Settling checks: alignment-based counting; a donor's DNA genotype alongside their RNA reads from muscle or heart (GEUVADIS showed that lymphoblastoid cells carry no SRL reads); joining each donor's sample metadata to the counts.
 3. **The long-form share claim** (the registered hypothesis) needs isoform-level counts. This method does not yet produce them.
 4. **The QRS claim** needs a cohort with ECG data. None of the public sources here contains one.
@@ -137,8 +137,4 @@ The 46 GEUVADIS donors include 19 heterozygotes, 10 homozygous five-C, 15 homozy
 - `code/heterogeneity_and_donors.py` writes the donor table, the chi-square and the leave-one-donor ranges.
 - `code/run_audit.py` reproduces the run audit (one row per run).
 - `code/het_count.py` gives the heterozygote count, and `code/analyze_allele_balance.py` applies the pre-registered test once there are at least 40 heterozygous donors.
-- The batch ran on a Netcup server, which is not part of this vault. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py), the anchors (receipts/netcup/anchors2.txt), and the wrappers that ran it: receipts/netcup/one.sh, one2.sh, redo3.sh, one5.sh and redo6.sh, with their logs (redo3.log, redo6.log). The complete server state of both batches, every script, list, log and result (486 files, sha256-verified against the server before it was cleaned), is in receipts/server-final/doubt-srl/ and receipts/server-final/doubt-srl-geuv/, with the hash list in receipts/server-final.sha256.
-
-## Session record
-
-`receipts/session-record.md` records the model (claude-haiku-5-5), the context window at the time of reading (627,899 of 1,000,000 tokens, 63%), this session's share of the weekly plan (under 1%, the account's 2% meter includes other sessions), and the measured work time from the session transcript (2.27 active hours of 2.64 wall clock, an upper bound on active time). Cumulative billed tokens are not reported by any tool in the session and are not estimated there.
+- The batch ran on our own server, which is not part of this repository. Its inputs are the run list (receipts/netcup/runs.tsv), the counter (receipts/netcup/count3.py), and the anchors (receipts/netcup/anchors2.txt). The per-run results of both batches are in receipts/server-final/, with the hash list in receipts/server-final.sha256.
